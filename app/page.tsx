@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ORDER_STATUS, type OrderStatus } from "@/lib/order-status";
 
+import { ToastDemo } from "./toast-demo";
+
 const statuses = Object.keys(ORDER_STATUS) as OrderStatus[];
 
 const colors = [
@@ -59,6 +61,7 @@ export default function Home() {
             <Button variant="destructive">Suspend</Button>
             <Button disabled>Disabled</Button>
           </div>
+          <ToastDemo />
           <div className="flex flex-wrap gap-2">
             {statuses.map((status) => (
               <StatusBadge key={status} status={status} />
