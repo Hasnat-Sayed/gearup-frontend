@@ -5,22 +5,24 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { PUBLIC_LINKS } from "@/components/layout/public-links";
+import { useSession } from "@/components/auth/session-provider";
+import { getMainLinks } from "@/components/layout/nav-config";
 import { cn } from "@/lib/utils";
 
 export function NavLinks() {
+  const links = getMainLinks(useSession()?.role);
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState<string | null>(null);
 
-  const active = PUBLIC_LINKS.find(({ href }) => pathname.startsWith(href));
+  const active = links.find(({ href }) => pathname.startsWith(href));
   // The highlight follows the mouse, then slides back to the current page.
   const highlighted = hovered ?? active?.href;
 
   return (
     <nav aria-label="Main" onMouseLeave={() => setHovered(null)}>
       <ul className="flex items-center gap-1">
-        {PUBLIC_LINKS.map(({ href, label }) => {
+        {links.map(({ href, label }) => {
           const isActive = href === active?.href;
 
           return (

@@ -47,8 +47,10 @@ export async function registerAction(
 }
 
 export async function logoutAction() {
-  // The cookies here are what count, so a backend hiccup shouldn't block this.
-  await logout().catch(() => undefined);
-  await clearSession();
-  redirect("/");
+  return runAction(async () => {
+    // The cookies here are what count, so a backend hiccup shouldn't block this.
+    await logout().catch(() => undefined);
+    await clearSession();
+    redirect("/");
+  });
 }

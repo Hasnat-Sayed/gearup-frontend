@@ -1,7 +1,10 @@
+"use client";
+
 import { ChevronRight, Menu } from "lucide-react";
 import Link from "next/link";
 
-import { PUBLIC_LINKS } from "@/components/layout/public-links";
+import { useSession } from "@/components/auth/session-provider";
+import { getMainLinks } from "@/components/layout/nav-config";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -14,6 +17,8 @@ import {
 } from "@/components/ui/sheet";
 
 export function MobileMenu() {
+  const user = useSession();
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -30,13 +35,13 @@ export function MobileMenu() {
         <SheetHeader>
           <SheetTitle>Menu</SheetTitle>
           <SheetDescription className="sr-only">
-            Links to the main pages, log in and sign up
+            Links to the main pages
           </SheetDescription>
         </SheetHeader>
 
         <nav aria-label="Main">
           <ul className="divide-y border-y">
-            {PUBLIC_LINKS.map(({ href, label }) => (
+            {getMainLinks(user?.role).map(({ href, label }) => (
               <li key={href}>
                 <SheetClose asChild>
                   <Link
@@ -52,18 +57,20 @@ export function MobileMenu() {
           </ul>
         </nav>
 
-        <div className="mt-auto grid gap-3">
-          <SheetClose asChild>
-            <Button asChild size="lg">
-              <Link href="/auth/register">Sign up</Link>
-            </Button>
-          </SheetClose>
-          <SheetClose asChild>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/auth/login">Log in</Link>
-            </Button>
-          </SheetClose>
-        </div>
+        {!user && (
+          <div className="mt-auto grid gap-3">
+            <SheetClose asChild>
+              <Button asChild size="lg">
+                <Link href="/auth/register">Sign up</Link>
+              </Button>
+            </SheetClose>
+            <SheetClose asChild>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/auth/login">Log in</Link>
+              </Button>
+            </SheetClose>
+          </div>
+        )}
       </SheetContent>
     </Sheet>
   );
