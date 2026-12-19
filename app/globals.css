@@ -93,8 +93,7 @@
   --glow-sky: #13263a;
   --glow-sand: #2c2116;
 
-  --card-shadow:
-    0 1px 2px rgb(0 0 0 / 0.4), 0 18px 36px -18px rgb(0 0 0 / 0.8);
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 36px -18px rgb(0 0 0 / 0.8);
 }
 
 /* ---------- Tailwind utilities made from the tokens ---------- */
@@ -167,6 +166,17 @@
   letter-spacing: -0.025em;
   line-height: 1;
   text-wrap: balance;
+}
+
+/* Draws an SVG from public/topo in the theme's line color. */
+@utility topo-lines {
+  background-color: var(--contour-strong);
+  mask: var(--topo) center / cover no-repeat;
+  opacity: 0.65;
+
+  @variant dark {
+    opacity: 0.8;
+  }
 }
 
 /* Page width and side spacing, shared by every page and the navbar. */

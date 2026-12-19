@@ -1,6 +1,7 @@
 // Temporary page that shows the theme.
 
 import { StatusBadge } from "@/components/shared/status-badge";
+import { TopoBackground } from "@/components/shared/topo-background";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -25,6 +26,7 @@ const colors = [
 export default function Home() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-5 py-16">
+      <TopoBackground pattern="ridge" />
       <h1 className="heading text-5xl sm:text-7xl">
         Gear up for the weekend, not the warehouse.
       </h1>

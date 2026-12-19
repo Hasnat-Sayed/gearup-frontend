@@ -1,3 +1,4 @@
+import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
@@ -10,9 +11,10 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         Skip to content
       </a>
       <Navbar />
-      <main id="content" className="flex flex-1 flex-col">
+      <main id="content" className="relative isolate flex flex-1 flex-col">
         {children}
       </main>
+      <Footer />
     </>
   );
 }
