@@ -179,6 +179,36 @@
   }
 }
 
+/*
+ * A gray line under a link, with an orange one that draws over it on hover.
+ * Both are backgrounds, so the line keeps the same thickness as it moves.
+ */
+@utility animated-underline {
+  padding-bottom: 3px;
+  background-image:
+    linear-gradient(var(--brand), var(--brand)),
+    linear-gradient(
+      color-mix(in srgb, var(--foreground) 25%, transparent),
+      color-mix(in srgb, var(--foreground) 25%, transparent)
+    );
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size:
+    0% 2px,
+    100% 2px;
+  transition: background-size 300ms ease-out;
+
+  @variant hover {
+    background-size:
+      100% 2px,
+      100% 2px;
+  }
+
+  @variant motion-reduce {
+    transition: none;
+  }
+}
+
 /* Page width and side spacing, shared by every page and the navbar. */
 @utility container-page {
   width: 100%;
