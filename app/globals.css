@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Light theme ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #ebf1ed;
+  --foreground: #14342b;
+  --card: #ffffff;
+  --card-foreground: #14342b;
+  --popover: #ffffff;
+  --popover-foreground: #14342b;
+
+  /* Pine green: main buttons, active states */
+  --primary: #1a4a3b;
+  --primary-foreground: #ffffff;
+  /* Blaze orange: renting, paying and price tags only */
+  --brand: #f26b32;
+  --brand-foreground: #1b0b03;
+
+  --secondary: #e2eae5;
+  --secondary-foreground: #14342b;
+  --muted: #e2eae5;
+  --muted-foreground: #55665f;
+  --accent: #dcebe3;
+  --accent-foreground: #14342b;
+  --destructive: #b4321f;
+  --destructive-foreground: #ffffff;
+
+  --border: #d0dcd6;
+  --input: #d0dcd6;
+  --ring: #f26b32;
+
+  /* Soft tints for chips, stat icons and notes */
+  --tint-sage: #dcebe3;
+  --tint-sky: #dce8f5;
+  --tint-sand: #f3e7d3;
+  --tint-lilac: #e7e1f5;
+  --tint-blush: #f6deda;
+
+  /* Map contour lines and glows behind every page */
+  --contour: #cbd8d1;
+  --contour-strong: #b4c6bd;
+  --glow-sky: #d2e3f2;
+  --glow-sand: #f5e3cb;
+
+  --card-shadow:
+    0 1px 2px rgb(20 52 43 / 0.05), 0 16px 32px -20px rgb(20 52 43 / 0.28);
+
+  --radius: 0.625rem;
 }
 
+/* ---------- Dark theme ---------- */
+.dark {
+  color-scheme: dark;
+
+  --background: #0b1210;
+  --foreground: #e4ede8;
+  --card: #15211c;
+  --card-foreground: #e4ede8;
+  --popover: #15211c;
+  --popover-foreground: #e4ede8;
+
+  --primary: #bfe3d2;
+  --primary-foreground: #0f2a21;
+  --brand: #ff7a42;
+  --brand-foreground: #1b0b03;
+
+  --secondary: #1a2722;
+  --secondary-foreground: #e4ede8;
+  --muted: #1a2722;
+  --muted-foreground: #9aada5;
+  --accent: #1d3229;
+  --accent-foreground: #e4ede8;
+  --destructive: #ff8a78;
+  --destructive-foreground: #2a0d08;
+
+  --border: #24332d;
+  --input: #24332d;
+  --ring: #ff7a42;
+
+  --tint-sage: #1d3229;
+  --tint-sky: #1c2a3a;
+  --tint-sand: #352c1f;
+  --tint-lilac: #2a2538;
+  --tint-blush: #3a2523;
+
+  --contour: #1b2924;
+  --contour-strong: #293b34;
+  --glow-sky: #13263a;
+  --glow-sand: #2c2116;
+
+  --card-shadow:
+    0 1px 2px rgb(0 0 0 / 0.4), 0 18px 36px -18px rgb(0 0 0 / 0.8);
+}
+
+/* ---------- Tailwind utilities made from the tokens ---------- */
 @theme inline {
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-bricolage);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-tint-sage: var(--tint-sage);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-sand: var(--tint-sand);
+  --color-tint-lilac: var(--tint-lilac);
+  --color-tint-blush: var(--tint-blush);
+
+  --color-contour: var(--contour);
+  --color-contour-strong: var(--contour-strong);
+  --color-glow-sky: var(--glow-sky);
+  --color-glow-sand: var(--glow-sand);
+
+  --shadow-card: var(--card-shadow);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 6px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Rental order status colors: the same in both themes. */
+@theme {
+  --color-status-placed: #fef3dc;
+  --color-status-placed-foreground: #8a5300;
+  --color-status-confirmed: #e3eefc;
+  --color-status-confirmed-foreground: #1f4e8c;
+  --color-status-paid: #eeeafb;
+  --color-status-paid-foreground: #4e3a9a;
+  --color-status-picked-up: #dff3e8;
+  --color-status-picked-up-foreground: #1e6b45;
+  --color-status-returned: #eef0ef;
+  --color-status-returned-foreground: #4c5652;
+  --color-status-cancelled: #fce5e2;
+  --color-status-cancelled-foreground: #9a2e22;
+}
+
+/* Headline style: <h1 className="heading text-5xl"> */
+@utility heading {
+  font-family: var(--font-bricolage);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+@layer base {
+  * {
+    @apply border-border;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background font-sans text-foreground tabular-nums antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    @apply bg-brand text-brand-foreground;
+  }
 }
