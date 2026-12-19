@@ -1,4 +1,14 @@
-// Temporary page that shows the theme. 
+// Temporary page that shows the theme.
+
+import { StatusBadge } from "@/components/shared/status-badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ORDER_STATUS, type OrderStatus } from "@/lib/order-status";
+
+const statuses = Object.keys(ORDER_STATUS) as OrderStatus[];
 
 const colors = [
   { name: "Primary", className: "bg-primary" },
@@ -31,6 +41,46 @@ export default function Home() {
           </li>
         ))}
       </ul>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Building blocks</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
+          <div className="flex flex-wrap gap-3">
+            <Button>Sign up</Button>
+            <Button variant="brand">Rent now</Button>
+            <Button variant="outline">Add to bag</Button>
+            <Button variant="ghost">Log in</Button>
+            <Button variant="destructive">Suspend</Button>
+            <Button disabled>Disabled</Button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {statuses.map((status) => (
+              <StatusBadge key={status} status={status} />
+            ))}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid content-start gap-2">
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" type="email" placeholder="you@mail.com" />
+            </div>
+            <div className="grid content-start gap-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                aria-invalid
+                aria-describedby="password-error"
+              />
+              <p id="password-error" className="text-sm text-destructive">
+                Password must be at least 6 characters.
+              </p>
+            </div>
+          </div>
+          <Skeleton className="h-10" />
+        </CardContent>
+      </Card>
     </main>
   );
 }
