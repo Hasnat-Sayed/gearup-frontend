@@ -235,10 +235,11 @@
   }
 }
 
-/* Moves up into place on page load. Delay it with [--rise-delay:80ms]. */
+/* Moves up into place on page load. Delay it with [--rise-delay:80ms], and
+   change its length with [--rise-time:450ms]. */
 @utility rise {
-  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rise-delay, 0ms)
-    both;
+  animation: rise var(--rise-time, 700ms) cubic-bezier(0.2, 0.7, 0.2, 1)
+    var(--rise-delay, 0ms) both;
 
   @variant motion-reduce {
     animation: none;
@@ -249,6 +250,57 @@
   from {
     opacity: 0;
     translate: 0 1.125rem;
+  }
+}
+
+/*
+ * The bar for slow pages. It runs fast at first and then slower and slower,
+ * so it never looks finished before the page is.
+ */
+@utility page-progress {
+  animation: page-progress 12s cubic-bezier(0.05, 0.75, 0.2, 1) both;
+
+  @variant motion-reduce {
+    animation: none;
+  }
+}
+
+@keyframes page-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 0.95 1;
+  }
+}
+
+/* A compass needle that looks around before it settles on north. */
+@utility compass-needle {
+  animation: compass-needle 2.6s ease-in-out 250ms both;
+
+  @variant motion-reduce {
+    animation: none;
+  }
+}
+
+@keyframes compass-needle {
+  0% {
+    rotate: -130deg;
+  }
+  30% {
+    rotate: 75deg;
+  }
+  52% {
+    rotate: -38deg;
+  }
+  70% {
+    rotate: 18deg;
+  }
+  85% {
+    rotate: -7deg;
+  }
+  100% {
+    rotate: 0deg;
   }
 }
 

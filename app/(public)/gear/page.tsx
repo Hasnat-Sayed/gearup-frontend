@@ -15,7 +15,7 @@ import {
 import { FilterSheet } from "@/components/gear/filter-sheet";
 import { GearFiltersProvider } from "@/components/gear/gear-filters-provider";
 import { GearToolbar } from "@/components/gear/gear-toolbar";
-import { ResultsFade } from "@/components/gear/results-fade";
+import { ResultsLoader } from "@/components/gear/results-loader";
 import { TopoBackground } from "@/components/shared/topo-background";
 import { getGearHref, parseGearFilters, toGearQuery } from "@/lib/gear-filters";
 import { getGearFilterOptions, getGearItems } from "@/services/gear";
@@ -79,11 +79,11 @@ export default async function GearPage({ searchParams }: PageProps<"/gear">) {
           </aside>
 
           <section aria-label="Gear" className="min-w-0">
-            <ResultsFade>
+            <ResultsLoader skeleton={<GearResultsSkeleton />}>
               <Suspense key={resultsKey} fallback={<GearResultsSkeleton />}>
                 <GearResults filters={filters} gear={gear} />
               </Suspense>
-            </ResultsFade>
+            </ResultsLoader>
           </section>
         </div>
       </GearFiltersProvider>

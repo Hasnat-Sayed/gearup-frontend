@@ -3,7 +3,9 @@ import { redirect } from "next/navigation";
 
 import { GearCard } from "@/components/gear/gear-card";
 import { GearCardSkeleton } from "@/components/gear/gear-card-skeleton";
+import { EmptyState } from "@/components/shared/empty-state";
 import { Pagination } from "@/components/shared/pagination";
+import { RetryButton } from "@/components/shared/retry-button";
 import { Button } from "@/components/ui/button";
 import type { Paginated } from "@/lib/api/types";
 import {
@@ -11,6 +13,7 @@ import {
   type GearFilters,
   getGearHref,
   getPriceLabel,
+  NO_FILTERS,
 } from "@/lib/gear-filters";
 import type { GearListItem } from "@/types/gear";
 
@@ -28,15 +31,12 @@ export async function GearResults({ filters, gear }: GearResultsProps) {
 
   if (!result) {
     return (
-      <div className="py-4">
-        <p className="max-w-md text-muted-foreground">
-          GearUp isn&apos;t answering right now. It may just be waking up, so
-          give it a few seconds.
-        </p>
-        <Button asChild className="mt-5">
-          <Link href={getGearHref(filters)}>Try again</Link>
-        </Button>
-      </div>
+      <EmptyState
+        title="We lost the signal"
+        text="GearUp isn't answering right now. It may just be waking up, so give it a few seconds."
+      >
+        <RetryButton />
+      </EmptyState>
     );
   }
 
@@ -46,28 +46,20 @@ export async function GearResults({ filters, gear }: GearResultsProps) {
     redirect(getGearHref({ ...filters, page: lastPage }));
   }
 
-  if (result.items.length === 0) {
-    return (
-      <div className="py-4">
-        <p className="max-w-md text-muted-foreground">
-          {filters.search
-            ? "Try a shorter word, or look through everything we have."
-            : countFilters(filters) > 1
-              ? "Try removing one of the filters above."
-              : "Nothing is listed here yet. Have a look at everything else."}
-        </p>
-        <Button asChild className="mt-5">
-          <Link href="/gear">See all gear</Link>
-        </Button>
-      </div>
-    );
-  }
+  if (result.items.length === 0) return <NoGearFound filters={filters} />;
 
   return (
     <>
       <div className={GRID}>
-        {result.items.map((item) => (
-          <GearCard key={item.id} gear={item} />
+        {result.items.map((item, index) => (
+          // The cards come in one after another.
+          <div
+            key={item.id}
+            className="rise [--rise-time:500ms]"
+            style={{ "--rise-delay": `${index * 45}ms` } as React.CSSProperties}
+          >
+            <GearCard gear={item} />
+          </div>
         ))}
       </div>
       <Pagination
@@ -78,6 +70,43 @@ export async function GearResults({ filters, gear }: GearResultsProps) {
       />
     </>
   );
+}
+
+function NoGearFound({ filters }: { filters: GearFilters }) {
+  const filterCount = countFilters(filters);
+  const hasBoth = filters.search !== "" && filterCount > 0;
+
+  return (
+    <EmptyState title="Nothing on this trail" text={getAdvice(filters)}>
+      {hasBoth && (
+        <Button asChild variant="outline">
+          <Link
+            href={getGearHref({ ...filters, ...NO_FILTERS, page: 1 })}
+            scroll={false}
+          >
+            Keep only the search
+          </Link>
+        </Button>
+      )}
+      <Button asChild>
+        <Link href="/gear">See all gear</Link>
+      </Button>
+    </EmptyState>
+  );
+}
+
+function getAdvice(filters: GearFilters) {
+  const filterCount = countFilters(filters);
+
+  if (filters.search && filterCount > 0) {
+    return "No gear matches both your search and your filters. Try without one of them.";
+  }
+  if (filters.search) return "Check the spelling, or try a shorter word.";
+  if (filterCount > 1) return "No gear matches all of these filters at once.";
+  if (filters.category) {
+    return `Nobody has listed gear in ${filters.category.trim()} yet.`;
+  }
+  return "Nothing here yet. Have a look at everything else.";
 }
 
 export function GearResultsSkeleton() {

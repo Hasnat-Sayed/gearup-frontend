@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 
+import { PageProgressBar } from "@/components/layout/page-progress-bar";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
@@ -32,6 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
+        <Suspense>
+          <PageProgressBar />
+        </Suspense>
         <ThemeProvider>
           {children}
           <Toaster />
