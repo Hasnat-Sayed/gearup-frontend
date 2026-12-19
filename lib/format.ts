@@ -5,3 +5,14 @@ export function getInitials(name: string) {
   const last = words.length > 1 ? words[words.length - 1][0] : "";
   return (first + last).toUpperCase();
 }
+
+const priceFormat = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  trailingZeroDisplay: "stripIfInteger",
+});
+
+/** 15 becomes "$15" and "15.5" becomes "$15.50". */
+export function formatPrice(amount: number | string) {
+  return priceFormat.format(Number(amount));
+}

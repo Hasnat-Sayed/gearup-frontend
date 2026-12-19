@@ -143,8 +143,11 @@
   --radius-2xl: calc(var(--radius) + 6px);
 }
 
-/* Rental order status colors: the same in both themes. */
+/* Availability dots and order status colors: the same in both themes. */
 @theme {
+  --color-available: #2f9466;
+  --color-unavailable: #8a948f;
+
   --color-status-placed: #fef3dc;
   --color-status-placed-foreground: #8a5300;
   --color-status-confirmed: #e3eefc;
@@ -206,6 +209,23 @@
 
   @variant motion-reduce {
     transition: none;
+  }
+}
+
+/* Moves up into place on page load. Delay it with [--rise-delay:80ms]. */
+@utility rise {
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rise-delay, 0ms)
+    both;
+
+  @variant motion-reduce {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.125rem;
   }
 }
 
