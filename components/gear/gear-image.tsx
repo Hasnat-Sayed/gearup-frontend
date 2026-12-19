@@ -34,9 +34,14 @@ export function GearImage({
       fill
       sizes={sizes}
       // Providers can paste any link. Unknown hosts load without resizing.
-      unoptimized={!IMAGE_HOSTS.includes(new URL(src).hostname)}
+      unoptimized={!canResize(src)}
       onError={() => setFailedSrc(src)}
       className={cn("object-cover", className)}
     />
   );
+}
+
+function canResize(src: string) {
+  const { protocol, hostname } = new URL(src);
+  return protocol === "https:" && IMAGE_HOSTS.includes(hostname);
 }
