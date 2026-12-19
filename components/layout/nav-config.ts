@@ -2,20 +2,13 @@ import type { Role } from "@/types/user";
 
 type NavLink = { href: string; label: string };
 
-/** The links in the navbar. Only visitors are invited to list their gear. */
-export function getMainLinks(role: Role | undefined): NavLink[] {
-  const links = [
-    { href: "/gear", label: "Browse gear" },
-    { href: "/#how", label: "How renting works" },
-  ];
-  if (!role) {
-    links.push({
-      href: "/auth/register?role=provider",
-      label: "List your gear",
-    });
-  }
-  return links;
-}
+/** The links in the navbar, the same for everyone. */
+export const MAIN_LINKS: NavLink[] = [
+  { href: "/", label: "Home" },
+  { href: "/gear", label: "Browse gear" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
 
 /** The links in the user menu. */
 export const USER_LINKS: Record<Role, NavLink[]> = {

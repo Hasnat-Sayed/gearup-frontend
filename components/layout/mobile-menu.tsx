@@ -4,7 +4,7 @@ import { ChevronRight, Menu } from "lucide-react";
 import Link from "next/link";
 
 import { useSession } from "@/components/auth/session-provider";
-import { getMainLinks } from "@/components/layout/nav-config";
+import { MAIN_LINKS } from "@/components/layout/nav-config";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -41,7 +41,7 @@ export function MobileMenu() {
 
         <nav aria-label="Main">
           <ul className="divide-y border-y">
-            {getMainLinks(user?.role).map(({ href, label }) => (
+            {MAIN_LINKS.map(({ href, label }) => (
               <li key={href}>
                 <SheetClose asChild>
                   <Link

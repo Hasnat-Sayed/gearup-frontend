@@ -26,6 +26,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // New pages open at the top at once. Only #links scroll smoothly.
+      data-scroll-behavior="smooth"
       className={`${geist.variable} ${bricolage.variable} h-full`}
       suppressHydrationWarning
     >

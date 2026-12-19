@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { GearCard } from "@/components/gear/gear-card";
+import { GearCardSkeleton } from "@/components/gear/gear-card-skeleton";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -47,11 +48,7 @@ export function FreshGearSkeleton() {
       <Skeleton className="h-16 w-64" />
       <div className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3].map((item) => (
-          <div key={item}>
-            <Skeleton className="aspect-16/10 rounded-xl" />
-            <Skeleton className="mt-3 h-5 w-3/4" />
-            <Skeleton className="mt-2 h-4 w-1/2" />
-          </div>
+          <GearCardSkeleton key={item} />
         ))}
       </div>
     </div>

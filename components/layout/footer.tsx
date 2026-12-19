@@ -18,13 +18,20 @@ const footerSections = [
       { href: "/auth/login", label: "Provider log in" },
     ],
   },
+  {
+    title: "GearUp",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
 ];
 
 export function Footer() {
   return (
     <footer className="border-t bg-card">
-      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="container-page grid gap-10 py-12 sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="sm:col-span-3 lg:col-span-1">
           <Logo className="w-fit" />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Kayaks, tents, bikes and gym kit from local providers. Rent by the

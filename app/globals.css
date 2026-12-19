@@ -298,6 +298,38 @@
   }
 }
 
+/*
+ * Items that come in one after another when their group scrolls into view.
+ * Put trail-scene on the group and [--stop-at:0.2] on each item.
+ */
+@utility scroll-rise {
+  opacity: var(--trail-seen);
+  translate: 0 calc((1 - var(--trail-seen)) * 1.25rem);
+
+  @variant motion-safe {
+    transition: opacity, translate;
+    transition-duration: calc(var(--trail-seen) * 600ms);
+    transition-delay: calc(var(--trail-seen) * var(--stop-at, 0) * 1s);
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* Floats gently up and down. Offset it with [--bob-delay:-2s]. */
+@utility bob {
+  @variant motion-safe {
+    animation: bob 5s ease-in-out var(--bob-delay, 0s) infinite alternate;
+  }
+}
+
+@keyframes bob {
+  from {
+    translate: 0 -0.375rem;
+  }
+  to {
+    translate: 0 0.375rem;
+  }
+}
+
 /* Page width and side spacing, shared by every page and the navbar. */
 @utility container-page {
   width: 100%;
@@ -312,8 +344,11 @@
 
 @layer base {
   html {
-    /* Keeps #links from landing under the sticky navbar. */
-    scroll-padding-top: 5.5rem;
+    /*
+     * Keeps #links from landing under the sticky navbar. It can't be taller
+     * than the navbar, or Next.js scrolls new pages down when they open.
+     */
+    scroll-padding-top: 4.25rem;
 
     @variant motion-safe {
       scroll-behavior: smooth;
