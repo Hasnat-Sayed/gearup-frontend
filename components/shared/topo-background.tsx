@@ -41,12 +41,12 @@ export function TopoBackground({
           sky,
         )}
       /> */}
-      <div
+      {/* <div
         className={cn(
           "absolute size-140 rounded-full bg-radial from-glow-sand to-transparent to-65%",
           sand,
         )}
-      />
+      /> */}
       <div
         className="topo-lines absolute inset-0"
         style={{ "--topo": `url(/topo/${pattern}.svg)` } as React.CSSProperties}
