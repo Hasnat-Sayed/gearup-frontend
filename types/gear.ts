@@ -56,6 +56,12 @@ export type GearQuery = {
   limit?: number;
 };
 
+export type GearFilterOptions = {
+  categories: string[];
+  brands: string[];
+  highestPrice: number;
+};
+
 export type GearInput = {
   name: string;
   description: string;

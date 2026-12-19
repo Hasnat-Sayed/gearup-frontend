@@ -1,11 +1,16 @@
 import { X } from "lucide-react";
 import Link from "next/link";
 
-import { type GearFilters, getGearHref } from "@/lib/gear-filters";
+import {
+  type GearFilters,
+  getGearHref,
+  getPriceLabel,
+} from "@/lib/gear-filters";
 import { cn } from "@/lib/utils";
 
 /** One chip per filter in use. Clicking a chip removes that filter. */
 export function ActiveFilters({ filters }: { filters: GearFilters }) {
+  const priceLabel = getPriceLabel(filters);
   const chips = [
     filters.search && {
       label: `"${filters.search}"`,
@@ -16,6 +21,16 @@ export function ActiveFilters({ filters }: { filters: GearFilters }) {
       label: filters.category.trim(),
       without: { category: "" },
       tint: "bg-tint-sage",
+    },
+    filters.brand && {
+      label: filters.brand,
+      without: { brand: "" },
+      tint: "bg-tint-blush",
+    },
+    priceLabel && {
+      label: priceLabel,
+      without: { minPrice: undefined, maxPrice: undefined },
+      tint: "bg-tint-sand",
     },
     filters.availableOnly && {
       label: "Available now",
@@ -29,7 +44,7 @@ export function ActiveFilters({ filters }: { filters: GearFilters }) {
   return (
     <ul className="mt-5 flex flex-wrap items-center gap-2" aria-label="Filters">
       {chips.map(({ label, without, tint }) => (
-        <li key={label} className="max-w-full">
+        <li key={tint} className="max-w-full">
           <Link
             href={getGearHref({ ...filters, ...without, page: 1 })}
             scroll={false}

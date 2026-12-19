@@ -6,11 +6,15 @@ import { GearCardSkeleton } from "@/components/gear/gear-card-skeleton";
 import { Pagination } from "@/components/shared/pagination";
 import { Button } from "@/components/ui/button";
 import type { Paginated } from "@/lib/api/types";
-import { type GearFilters, getGearHref } from "@/lib/gear-filters";
+import {
+  countFilters,
+  type GearFilters,
+  getGearHref,
+  getPriceLabel,
+} from "@/lib/gear-filters";
 import type { GearListItem } from "@/types/gear";
 
-const GRID =
-  "mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+const GRID = "grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3";
 
 type GearResultsProps = {
   filters: GearFilters;
@@ -24,7 +28,7 @@ export async function GearResults({ filters, gear }: GearResultsProps) {
 
   if (!result) {
     return (
-      <div className="mt-12">
+      <div className="py-4">
         <p className="max-w-md text-muted-foreground">
           GearUp isn&apos;t answering right now. It may just be waking up, so
           give it a few seconds.
@@ -44,11 +48,13 @@ export async function GearResults({ filters, gear }: GearResultsProps) {
 
   if (result.items.length === 0) {
     return (
-      <div className="mt-12">
+      <div className="py-4">
         <p className="max-w-md text-muted-foreground">
           {filters.search
             ? "Try a shorter word, or look through everything we have."
-            : "Nothing is listed here yet. Have a look at everything else."}
+            : countFilters(filters) > 1
+              ? "Try removing one of the filters above."
+              : "Nothing is listed here yet. Have a look at everything else."}
         </p>
         <Button asChild className="mt-5">
           <Link href="/gear">See all gear</Link>
@@ -77,7 +83,7 @@ export async function GearResults({ filters, gear }: GearResultsProps) {
 export function GearResultsSkeleton() {
   return (
     <div className={GRID}>
-      {[1, 2, 3, 4].map((item) => (
+      {[1, 2, 3, 4, 5, 6].map((item) => (
         <GearCardSkeleton key={item} />
       ))}
     </div>
@@ -89,7 +95,8 @@ export async function GearSummary({ filters, gear }: GearResultsProps) {
   const result = await gear;
   if (!result) return "The gear couldn't load.";
 
-  const { search, category, availableOnly } = filters;
+  const { search, category, brand, availableOnly } = filters;
+  const priceLabel = getPriceLabel(filters);
   const { total } = result.meta;
 
   return [
@@ -98,9 +105,24 @@ export async function GearSummary({ filters, gear }: GearResultsProps) {
       : `${total} ${total === 1 ? "item" : "items"}`,
     search && ` for "${search}"`,
     category && ` in ${category.trim()}`,
+    brand && ` by ${brand}`,
+    priceLabel && `, ${priceLabel.toLowerCase()} a day`,
     availableOnly && ", available now",
     ".",
   ]
     .filter(Boolean)
     .join("");
+}
+
+/** The text of the button that closes the filters on phones. */
+export async function ShowResultsLabel({
+  gear,
+}: Pick<GearResultsProps, "gear">) {
+  const result = await gear;
+  if (!result) return "Show results";
+
+  const { total } = result.meta;
+  return total === 0
+    ? "No gear found"
+    : `Show ${total} ${total === 1 ? "item" : "items"}`;
 }
