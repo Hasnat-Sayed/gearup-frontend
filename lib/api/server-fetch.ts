@@ -14,6 +14,7 @@ type ServerFetchOptions = {
   method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: unknown;
   query?: Record<string, QueryValue>;
+  headers?: HeadersInit;
   /** Sends the logged-in user's token. These responses are never cached. */
   auth?: boolean;
   /** Caches a public response for this many seconds. */
@@ -28,7 +29,8 @@ export async function serverFetch<T>(
 ): Promise<ApiSuccess<T>> {
   const { method = "GET", body, query, auth, revalidate, tags } = options;
 
-  const headers = new Headers({ Accept: "application/json" });
+  const headers = new Headers(options.headers);
+  headers.set("Accept", "application/json");
   if (body !== undefined) headers.set("Content-Type", "application/json");
   if (auth) {
     const accessToken = (await cookies()).get("accessToken")?.value;
