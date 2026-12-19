@@ -47,6 +47,15 @@
   --glow-sky: #d2e3f2;
   --glow-sand: #f5e3cb;
 
+  /* Hills in the home page trail, from far to near */
+  --trail-sky-from: #dce9f6;
+  --trail-sky-to: #fbe8cf;
+  --trail-1: #c9dfdc;
+  --trail-2: #aacdc3;
+  --trail-3: #86b5a5;
+  --trail-4: #4f8a76;
+  --trail-5: #1f5443;
+
   --card-shadow:
     0 1px 2px rgb(20 52 43 / 0.05), 0 16px 32px -20px rgb(20 52 43 / 0.28);
 
@@ -93,6 +102,14 @@
   --glow-sky: #13263a;
   --glow-sand: #2c2116;
 
+  --trail-sky-from: #16283a;
+  --trail-sky-to: #3a2a1b;
+  --trail-1: #1b3234;
+  --trail-2: #20423c;
+  --trail-3: #285246;
+  --trail-4: #1c3f34;
+  --trail-5: #122c24;
+
   --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 36px -18px rgb(0 0 0 / 0.8);
 }
 
@@ -133,6 +150,12 @@
   --color-contour-strong: var(--contour-strong);
   --color-glow-sky: var(--glow-sky);
   --color-glow-sand: var(--glow-sand);
+
+  --color-trail-1: var(--trail-1);
+  --color-trail-2: var(--trail-2);
+  --color-trail-3: var(--trail-3);
+  --color-trail-4: var(--trail-4);
+  --color-trail-5: var(--trail-5);
 
   --shadow-card: var(--card-shadow);
 
@@ -226,6 +249,52 @@
   from {
     opacity: 0;
     translate: 0 1.125rem;
+  }
+}
+
+/*
+ * The home page trail. When half of the picture is on screen, --trail-seen
+ * flips from 0 to 1, and the line and its stops play their transitions. It is
+ * CSS only, so it never waits for JavaScript. Browsers without scroll
+ * timelines just show the finished trail.
+ *
+ * The times are multiplied by --trail-seen, so hiding the trail is instant.
+ * Without that, a fast scroll after a reload would catch it half hidden.
+ */
+@utility trail-scene {
+  --trail-seen: 1;
+
+  @supports (animation-timeline: view()) {
+    animation: trail-seen linear both;
+    animation-timeline: view();
+    animation-range: entry 50% entry 51%;
+  }
+}
+
+@utility trail-line {
+  clip-path: inset(0 calc((1 - var(--trail-seen)) * 100%) 0 0);
+
+  @variant motion-safe {
+    transition: clip-path calc(var(--trail-seen) * 1.5s) linear;
+  }
+}
+
+/* --stop-at is how far along the trail the stop is, from 0 to 1. */
+@utility trail-stop {
+  opacity: var(--trail-seen);
+
+  @variant motion-safe {
+    transition: opacity calc(var(--trail-seen) * 300ms) ease-out
+      calc(var(--trail-seen) * var(--stop-at) * 1.5s);
+  }
+}
+
+@keyframes trail-seen {
+  from {
+    --trail-seen: 0;
+  }
+  to {
+    --trail-seen: 1;
   }
 }
 
