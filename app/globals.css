@@ -169,7 +169,28 @@
   text-wrap: balance;
 }
 
+/* Page width and side spacing, shared by every page and the navbar. */
+@utility container-page {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @variant lg {
+    padding-inline: 2rem;
+  }
+}
+
 @layer base {
+  html {
+    /* Keeps #links from landing under the sticky navbar. */
+    scroll-padding-top: 5.5rem;
+
+    @variant motion-safe {
+      scroll-behavior: smooth;
+    }
+  }
+
   * {
     @apply border-border;
   }

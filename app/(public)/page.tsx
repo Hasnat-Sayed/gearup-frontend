@@ -1,7 +1,6 @@
 // Temporary page that shows the theme.
 
 import { StatusBadge } from "@/components/shared/status-badge";
-import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -25,10 +24,7 @@ const colors = [
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-5 py-16">
-      <div className="mb-6 flex justify-end">
-        <ThemeToggle />
-      </div>
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-5 py-16">
       <h1 className="heading text-5xl sm:text-7xl">
         Gear up for the weekend, not the warehouse.
       </h1>
@@ -88,6 +84,6 @@ export default function Home() {
           <Skeleton className="h-10" />
         </CardContent>
       </Card>
-    </main>
+    </div>
   );
 }
