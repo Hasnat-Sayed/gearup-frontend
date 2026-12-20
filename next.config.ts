@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "i.ibb.co" },
     ],
   },
+  experimental: {
+    // Gear photos are sent through a Server Action, and the default is 1 MB.
+    serverActions: { bodySizeLimit: "5mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

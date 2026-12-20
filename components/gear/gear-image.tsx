@@ -22,11 +22,16 @@ export function GearImage({
   preload?: boolean;
   className?: string;
 }) {
+  const [resizeFailedSrc, setResizeFailedSrc] = useState<string>();
   const [failedSrc, setFailedSrc] = useState<string>();
 
   if (!src || !URL.canParse(src) || src === failedSrc) {
     return <MountainArt className={cn("size-full", className)} />;
   }
+
+  // A brand new ImgBB photo can be too slow for the Next.js resizer, so it
+  // gets a second chance straight from its own address.
+  const isResized = canResize(src) && src !== resizeFailedSrc;
 
   return (
     <Image
@@ -35,8 +40,8 @@ export function GearImage({
       fill
       sizes={sizes}
       preload={preload}
-      unoptimized={!canResize(src)}
-      onError={() => setFailedSrc(src)}
+      unoptimized={!isResized}
+      onError={() => (isResized ? setResizeFailedSrc(src) : setFailedSrc(src))}
       className={cn("object-cover", className)}
     />
   );
