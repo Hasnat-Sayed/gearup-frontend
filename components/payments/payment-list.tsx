@@ -6,9 +6,10 @@ import { PaymentStatusBadge } from "@/components/shared/status-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate, formatPeriod, formatPrice } from "@/lib/format";
 import { formatOrderNumber } from "@/lib/order-status";
+import { cn } from "@/lib/utils";
 import type { PaymentListItem } from "@/types/payment";
 
-const CARD = "divide-y overflow-hidden rounded-2xl border bg-card shadow-card";
+const CARD = "overflow-hidden rounded-2xl border bg-card shadow-card";
 
 const TINTS = {
   COMPLETED: "bg-tint-sage",
@@ -16,27 +17,47 @@ const TINTS = {
   FAILED: "bg-tint-blush",
 };
 
-export function PaymentList({ payments }: { payments: PaymentListItem[] }) {
+type RowLinks = { ordersPath: string; canPay?: boolean };
+
+export function PaymentList({
+  payments,
+  ...links
+}: RowLinks & { payments: PaymentListItem[] }) {
   return (
-    <ul className={CARD}>
-      {payments.map((payment, index) => (
-        <li
-          key={payment.id}
-          style={{ "--rise-delay": `${index * 45}ms` } as React.CSSProperties}
-          className="rise [--rise-time:450ms]"
-        >
-          <PaymentRow payment={payment} />
-        </li>
-      ))}
-    </ul>
+    <div className={CARD}>
+      <div
+        aria-hidden="true"
+        className="hidden items-center gap-4 border-b bg-secondary/60 px-5 py-3 text-sm font-medium text-muted-foreground sm:flex"
+      >
+        <span className="flex-1">Order</span>
+        <span className="w-40">Date</span>
+        <span className="w-28">Status</span>
+        <span className="w-20 text-right">Amount</span>
+        <span className="w-4.5" />
+      </div>
+      <ul className="divide-y">
+        {payments.map((payment, index) => (
+          <li
+            key={payment.id}
+            style={{ "--rise-delay": `${index * 45}ms` } as React.CSSProperties}
+            className="rise [--rise-time:450ms]"
+          >
+            <PaymentRow payment={payment} {...links} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-function PaymentRow({ payment }: { payment: PaymentListItem }) {
+function PaymentRow({
+  payment,
+  ...links
+}: RowLinks & { payment: PaymentListItem }) {
   const { amount, status, paidAt, createdAt, rentalOrder } = payment;
 
   return (
-    <PaymentDrawer payment={payment}>
+    <PaymentDrawer payment={payment} {...links}>
       <button
         type="button"
         className="group flex w-full cursor-pointer items-center gap-4 p-4 text-left -outline-offset-2 transition-colors duration-300 hover:bg-accent/50 sm:px-5"
@@ -79,7 +100,11 @@ function PaymentRow({ payment }: { payment: PaymentListItem }) {
 
 export function PaymentListSkeleton() {
   return (
-    <div role="status" aria-label="Loading payments" className={CARD}>
+    <div
+      role="status"
+      aria-label="Loading payments"
+      className={cn(CARD, "divide-y")}
+    >
       {[1, 2, 3, 4].map((row) => (
         <div key={row} className="flex items-center gap-4 p-4 sm:px-5">
           <Skeleton className="size-10 rounded-xl" />

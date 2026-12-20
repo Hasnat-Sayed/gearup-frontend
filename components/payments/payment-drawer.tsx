@@ -31,14 +31,18 @@ import type { PaymentDetails, PaymentListItem } from "@/types/payment";
 
 export function PaymentDrawer({
   payment,
+  ordersPath,
+  canPay,
   children,
 }: {
   payment: PaymentListItem;
+  ordersPath: string;
+  canPay?: boolean;
   children: React.ReactNode;
 }) {
   const { rentalOrder, amount, status, paidAt, createdAt } = payment;
   const canFinish =
-    status !== "COMPLETED" && rentalOrder.status === "CONFIRMED";
+    canPay && status !== "COMPLETED" && rentalOrder.status === "CONFIRMED";
 
   const facts = [
     ["Rental", formatPeriod(rentalOrder.startDate, rentalOrder.endDate)],
@@ -88,7 +92,7 @@ export function PaymentDrawer({
           variant={canFinish ? "brand" : "default"}
           className="mt-auto"
         >
-          <Link href={`/dashboard/customer/orders/${rentalOrder.id}`}>
+          <Link href={`${ordersPath}/${rentalOrder.id}`}>
             {canFinish ? "Finish paying" : "View order"}
           </Link>
         </Button>
