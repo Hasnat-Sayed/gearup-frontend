@@ -1,16 +1,9 @@
 import Link from "next/link";
 
-import { ROLE_LABELS } from "@/components/layout/nav-config";
-import { Badge } from "@/components/ui/badge";
-import { formatDate, getInitials } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import type { Role, User } from "@/types/user";
-
-const TINTS: Record<Role, string> = {
-  CUSTOMER: "bg-tint-sky",
-  PROVIDER: "bg-tint-sand",
-  ADMIN: "bg-tint-lilac",
-};
+import { MemberAvatar } from "@/components/admin/member-avatar";
+import { RoleBadge } from "@/components/admin/role-badge";
+import { formatDate } from "@/lib/format";
+import type { User } from "@/types/user";
 
 export function NewestMembers({ users }: { users: User[] }) {
   return (
@@ -27,15 +20,7 @@ export function NewestMembers({ users }: { users: User[] }) {
       <ul className="mt-5 grid grid-cols-1 gap-4 text-sm">
         {users.map(({ id, name, role, createdAt }) => (
           <li key={id} className="group flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className={cn(
-                "flex size-10 shrink-0 items-center justify-center rounded-full font-semibold transition-[scale] duration-400 ease-in-out group-hover:scale-110 motion-reduce:transition-none",
-                TINTS[role],
-              )}
-            >
-              {getInitials(name)}
-            </span>
+            <MemberAvatar name={name} role={role} />
             <span className="min-w-0 flex-1">
               <span title={name} className="block truncate font-medium">
                 {name}
@@ -44,7 +29,7 @@ export function NewestMembers({ users }: { users: User[] }) {
                 Joined {formatDate(createdAt)}
               </span>
             </span>
-            <Badge>{ROLE_LABELS[role]}</Badge>
+            <RoleBadge role={role} />
           </li>
         ))}
       </ul>
