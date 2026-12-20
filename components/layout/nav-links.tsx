@@ -3,27 +3,16 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import { MAIN_LINKS } from "@/components/layout/nav-config";
+import { useActiveLink } from "@/lib/use-active-link";
 import { cn } from "@/lib/utils";
 
 export function NavLinks() {
-  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [hovered, setHovered] = useState<string | null>(null);
-  const [clicked, setClicked] = useState<string | null>(null);
-
-  const [shownPath, setShownPath] = useState(pathname);
-  if (pathname !== shownPath) {
-    setShownPath(pathname);
-    setClicked(null);
-  }
-
-  const active = MAIN_LINKS.find(({ href }) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href),
-  );
-  const current = clicked ?? active?.href;
+  const { active, clicked, markClicked } = useActiveLink(MAIN_LINKS);
+  const current = clicked ?? active;
   const highlighted = clicked ?? hovered ?? current;
 
   return (
@@ -52,8 +41,8 @@ export function NavLinks() {
               )}
               <Link
                 href={href}
-                aria-current={href === active?.href ? "page" : undefined}
-                onNavigate={() => setClicked(href === pathname ? null : href)}
+                aria-current={href === active ? "page" : undefined}
+                onNavigate={() => markClicked(href)}
                 onMouseEnter={() => setHovered(href)}
                 onFocus={() => setHovered(href)}
                 onBlur={() => setHovered(null)}

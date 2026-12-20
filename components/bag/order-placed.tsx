@@ -103,7 +103,7 @@ export function OrderPlaced({ orders }: { orders: PlacedOrder[] }) {
 
       <div className="mt-7 grid gap-2.5 sm:grid-cols-2">
         <Button asChild size="lg">
-          <Link href="/dashboard/customer">See my orders</Link>
+          <Link href="/dashboard/customer/orders">See my orders</Link>
         </Button>
         <Button asChild size="lg" variant="outline">
           <Link href="/gear">Keep browsing</Link>

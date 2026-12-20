@@ -1,9 +1,9 @@
 import type { Role } from "@/types/user";
 
-type NavLink = { href: string; label: string };
+type NavLink = { href: string; label: string; exact?: boolean };
 
 export const MAIN_LINKS: NavLink[] = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Home", exact: true },
   { href: "/gear", label: "Browse gear" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -12,6 +12,7 @@ export const MAIN_LINKS: NavLink[] = [
 export const USER_LINKS: Record<Role, NavLink[]> = {
   CUSTOMER: [
     { href: "/dashboard/customer", label: "Dashboard" },
+    { href: "/dashboard/customer/orders", label: "My rentals" },
     { href: "/dashboard/customer/payments", label: "Payments" },
   ],
   PROVIDER: [

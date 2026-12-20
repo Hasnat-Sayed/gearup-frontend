@@ -5,6 +5,10 @@ export function getInitials(name: string) {
   return (first + last).toUpperCase();
 }
 
+export function getFirstName(name: string) {
+  return name.trim().split(/\s+/)[0];
+}
+
 const priceFormat = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
