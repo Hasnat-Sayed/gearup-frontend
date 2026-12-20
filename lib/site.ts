@@ -5,5 +5,4 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_APP_URL ||
   (vercelHost ? `https://${vercelHost}` : "http://localhost:5173");
 
-/** A placeholder. Change it to a real address before going live. */
-export const CONTACT_EMAIL = "hello@gearup.example";
+export const CONTACT_EMAIL = "gearup@mail.com";

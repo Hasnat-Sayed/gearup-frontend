@@ -6,13 +6,13 @@ GearUp is a rental marketplace. Customers find gear, pick their dates and pay on
 
 This is the frontend. It is built with Next.js and talks to the [GearUp REST API](https://github.com/Hasnat-Sayed/gearup-backend).
 
-![GearUp: gear up for the weekend, not the warehouse](app/opengraph-image.jpg)
+![GearUp home page with the search bar and the newest gear](docs/home.webp)
 
 ## Links
 
 | Item               | Link                                                       |
 | ------------------ | ---------------------------------------------------------- |
-| Live site          | Added after deployment                                     |
+| Live site          | https://gearup-frontend-drab.vercel.app                    |
 | Live API           | https://gearup-backend-livid.vercel.app                    |
 | API docs (Postman) | https://documenter.getpostman.com/view/55209454/2sBYHRVMfk |
 | Backend code       | https://github.com/Hasnat-Sayed/gearup-backend             |
