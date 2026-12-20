@@ -6,11 +6,8 @@ import { parseInput } from "@/lib/actions/parse-input";
 import { runAction } from "@/lib/actions/run-action";
 import { ApiError } from "@/lib/api/api-error";
 import { CACHE_TAGS } from "@/lib/api/cache-tags";
-import {
-  gearIdsSchema,
-  orderIdSchema,
-  orderSchema,
-} from "@/lib/validations/order";
+import { idSchema } from "@/lib/validations/id";
+import { gearIdsSchema, orderSchema } from "@/lib/validations/order";
 import { getGearItem } from "@/services/gear";
 import { cancelOrder, createOrder } from "@/services/orders";
 import type { OrderInput } from "@/types/order";
@@ -31,7 +28,7 @@ export async function placeOrderAction(input: OrderInput) {
 
 export async function cancelOrderAction(orderId: string) {
   return runAction(async () => {
-    const id = parseInput(orderIdSchema, orderId);
+    const id = parseInput(idSchema, orderId);
 
     try {
       await cancelOrder(id);

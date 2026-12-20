@@ -12,12 +12,16 @@ import { Pagination } from "@/components/shared/pagination";
 import { SignalLost } from "@/components/shared/signal-lost";
 import { Button } from "@/components/ui/button";
 import {
-  getOrdersHref,
+  getListHref,
   getStatusTabs,
-  type OrderFilters,
-  parseOrderFilters,
-} from "@/lib/order-filters";
-import { ORDER_STATUS } from "@/lib/order-status";
+  type ListFilters,
+  parseListFilters,
+} from "@/lib/list-filters";
+import {
+  isOrderStatus,
+  ORDER_STATUS,
+  type OrderStatus,
+} from "@/lib/order-status";
 import { getMyOrders } from "@/services/orders";
 
 export const metadata: Metadata = { title: "My rentals | GearUp" };
@@ -28,7 +32,7 @@ const PAGE_SIZE = 8;
 export default async function MyRentalsPage({
   searchParams,
 }: PageProps<"/dashboard/customer/orders">) {
-  const filters = parseOrderFilters(await searchParams);
+  const filters = parseListFilters(await searchParams, isOrderStatus);
 
   return (
     <>
@@ -43,12 +47,12 @@ export default async function MyRentalsPage({
       <div className="mt-7 grid gap-5">
         <FilterTabs
           label="Order status"
-          tabs={getStatusTabs(BASE_PATH)}
+          tabs={getStatusTabs(BASE_PATH, ORDER_STATUS)}
           current={filters.status ?? ""}
           skeleton={<OrderListSkeleton />}
         >
           <Suspense
-            key={getOrdersHref("", filters)}
+            key={getListHref("", filters)}
             fallback={<OrderListSkeleton />}
           >
             <Results filters={filters} />
@@ -59,7 +63,7 @@ export default async function MyRentalsPage({
   );
 }
 
-async function Results({ filters }: { filters: OrderFilters }) {
+async function Results({ filters }: { filters: ListFilters<OrderStatus> }) {
   const orders = await getMyOrders({ ...filters, limit: PAGE_SIZE }).catch(
     () => null,
   );
@@ -67,7 +71,7 @@ async function Results({ filters }: { filters: OrderFilters }) {
 
   const { totalPages } = orders.meta;
   if (totalPages > 0 && filters.page > totalPages) {
-    redirect(getOrdersHref(BASE_PATH, { ...filters, page: totalPages }));
+    redirect(getListHref(BASE_PATH, { ...filters, page: totalPages }));
   }
 
   if (orders.items.length === 0) {
@@ -92,7 +96,7 @@ async function Results({ filters }: { filters: OrderFilters }) {
       <Pagination
         page={filters.page}
         totalPages={totalPages}
-        getHref={(page) => getOrdersHref(BASE_PATH, { ...filters, page })}
+        getHref={(page) => getListHref(BASE_PATH, { ...filters, page })}
         className="mt-1"
       />
     </>

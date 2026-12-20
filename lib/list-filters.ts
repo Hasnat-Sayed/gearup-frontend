@@ -1,0 +1,46 @@
+export type ListFilters<Status extends string> = {
+  status?: Status;
+  page: number;
+};
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+// The backend fails on an unknown status, so a wrong one shows everything.
+export function parseListFilters<Status extends string>(
+  params: SearchParams,
+  isStatus: (value: string) => value is Status,
+): ListFilters<Status> {
+  const status = String(params.status ?? "");
+  const page = Number(params.page);
+
+  return {
+    status: isStatus(status) ? status : undefined,
+    page: Number.isInteger(page) && page > 0 ? Math.min(page, 1000) : 1,
+  };
+}
+
+export function getListHref(
+  basePath: string,
+  { status, page = 1 }: Partial<ListFilters<string>>,
+) {
+  const params = new URLSearchParams();
+  if (status) params.set("status", status);
+  if (page > 1) params.set("page", String(page));
+
+  const query = params.toString();
+  return query ? `${basePath}?${query}` : basePath;
+}
+
+export function getStatusTabs(
+  basePath: string,
+  statuses: Record<string, { label: string }>,
+) {
+  return [
+    { value: "", label: "All", href: basePath },
+    ...Object.entries(statuses).map(([status, { label }]) => ({
+      value: status,
+      label,
+      href: getListHref(basePath, { status }),
+    })),
+  ];
+}

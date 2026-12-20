@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/api-error";
 import { formatDate, formatPrice } from "@/lib/format";
 import { formatOrderNumber } from "@/lib/order-status";
+import { formatPaymentMethod } from "@/lib/payment-status";
 import { formatRentalDay } from "@/lib/rental-dates";
 import { confirmPayment } from "@/services/payments";
 import type { ConfirmedPayment } from "@/types/payment";
@@ -75,7 +76,7 @@ function PaymentReceived({ payment }: { payment: ConfirmedPayment }) {
 
   const receipt = [
     ["Amount", formatPrice(amount)],
-    ["Method", method === "card" || !method ? "Card" : method],
+    ["Method", formatPaymentMethod(method)],
     ...(paidAt ? [["Paid on", formatDate(paidAt)]] : []),
     [
       "Stripe reference",

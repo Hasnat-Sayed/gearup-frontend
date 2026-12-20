@@ -21,5 +21,3 @@ export const orderSchema = z
   });
 
 export const gearIdsSchema = z.array(z.string().min(1)).max(50);
-
-export const orderIdSchema = z.string().min(1);

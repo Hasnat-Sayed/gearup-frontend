@@ -1,18 +1,33 @@
 import { Badge } from "@/components/ui/badge";
 import { ORDER_STATUS, type OrderStatus } from "@/lib/order-status";
+import { PAYMENT_STATUS } from "@/lib/payment-status";
 import { cn } from "@/lib/utils";
+import type { PaymentStatus } from "@/types/payment";
 
-export function StatusBadge({
+type BadgeProps<Status> = { status: Status; className?: string };
+
+export function StatusBadge({ status, className }: BadgeProps<OrderStatus>) {
+  return <DotBadge {...ORDER_STATUS[status]} extraClassName={className} />;
+}
+
+export function PaymentStatusBadge({
   status,
   className,
-}: {
-  status: OrderStatus;
-  className?: string;
-}) {
-  const { label, className: colors } = ORDER_STATUS[status];
+}: BadgeProps<PaymentStatus>) {
+  return <DotBadge {...PAYMENT_STATUS[status]} extraClassName={className} />;
+}
 
+function DotBadge({
+  label,
+  className,
+  extraClassName,
+}: {
+  label: string;
+  className: string;
+  extraClassName?: string;
+}) {
   return (
-    <Badge className={cn(colors, className)}>
+    <Badge className={cn(className, extraClassName)}>
       <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
       {label}
     </Badge>

@@ -10,7 +10,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { SignalLost } from "@/components/shared/signal-lost";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
-import { getOrdersHref } from "@/lib/order-filters";
+import { getListHref } from "@/lib/list-filters";
 import type { OrderStatus } from "@/lib/order-status";
 import { getMyOrders } from "@/services/orders";
 import { getPayments } from "@/services/payments";
@@ -50,7 +50,7 @@ export async function CustomerOverview() {
             text: "The provider hasn't confirmed yet",
             icon: Clock,
             tint: "bg-tint-sand",
-            href: getOrdersHref(ORDERS_PATH, { status: "PLACED" }),
+            href: getListHref(ORDERS_PATH, { status: "PLACED" }),
           },
           {
             label: "Ready to pay",
@@ -58,7 +58,7 @@ export async function CustomerOverview() {
             text: "Confirmed by the provider",
             icon: CreditCard,
             tint: "bg-tint-sky",
-            href: getOrdersHref(ORDERS_PATH, { status: "CONFIRMED" }),
+            href: getListHref(ORDERS_PATH, { status: "CONFIRMED" }),
           },
           {
             label: "Active rentals",

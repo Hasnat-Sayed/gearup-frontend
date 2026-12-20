@@ -4,7 +4,7 @@ import Link from "next/link";
 import { EmptyState } from "@/components/shared/empty-state";
 import { TopoBackground } from "@/components/shared/topo-background";
 import { Button } from "@/components/ui/button";
-import { getOrdersHref } from "@/lib/order-filters";
+import { getListHref } from "@/lib/list-filters";
 
 export const metadata: Metadata = {
   title: "Payment cancelled | GearUp",
@@ -24,7 +24,7 @@ export default function PaymentCancelPage() {
         </Button>
         <Button asChild variant="brand">
           <Link
-            href={getOrdersHref("/dashboard/customer/orders", {
+            href={getListHref("/dashboard/customer/orders", {
               status: "CONFIRMED",
             })}
           >
