@@ -26,3 +26,11 @@ export const ORDER_STATUS = {
 } as const;
 
 export type OrderStatus = keyof typeof ORDER_STATUS;
+
+export function isOrderStatus(value: string): value is OrderStatus {
+  return Object.hasOwn(ORDER_STATUS, value);
+}
+
+export function formatOrderNumber(id: string) {
+  return `#${id.slice(0, 8).toUpperCase()}`;
+}

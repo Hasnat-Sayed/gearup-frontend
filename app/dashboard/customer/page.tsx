@@ -1,8 +1,12 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { SectionCards } from "@/components/dashboard/section-cards";
+import {
+  CustomerOverview,
+  CustomerOverviewSkeleton,
+} from "@/components/orders/customer-overview";
 import { Button } from "@/components/ui/button";
 import { getSession } from "@/lib/auth/get-session";
 import { getFirstName } from "@/lib/format";
@@ -16,13 +20,15 @@ export default async function CustomerDashboardPage() {
     <>
       <DashboardHeader
         title={`Hey ${getFirstName(user?.name ?? "there")}`}
-        text="Your rentals, payments and details in one place."
+        text="Here is where your rentals stand."
       >
         <Button asChild>
           <Link href="/gear">Rent more gear</Link>
         </Button>
       </DashboardHeader>
-      <SectionCards role="CUSTOMER" />
+      <Suspense fallback={<CustomerOverviewSkeleton />}>
+        <CustomerOverview />
+      </Suspense>
     </>
   );
 }

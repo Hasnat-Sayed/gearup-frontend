@@ -34,6 +34,16 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+const dayFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+
+export function formatPeriod(start: string, end: string) {
+  return `${dayFormat.format(new Date(start))} to ${formatDate(end)}`;
+}
+
 export function formatDate(date: string) {
   return dateFormat.format(new Date(date));
 }
