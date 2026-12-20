@@ -38,7 +38,7 @@ const STATUS_COPY: Record<OrderStatus, StatusCopy> = {
   },
   RETURNED: {
     title: "Back safe and sound",
-    text: () => "Thanks for bringing everything back.",
+    text: () => "Thanks for bringing everything back. How was the gear?",
   },
   CANCELLED: {
     title: "Order cancelled",
@@ -99,7 +99,11 @@ export function CustomerOrder({ order }: { order: OrderDetails }) {
       )}
 
       <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <OrderItems items={items} days={days} />
+        <OrderItems
+          items={items}
+          days={days}
+          reviewerId={status === "RETURNED" ? order.customerId : undefined}
+        />
 
         <aside
           className={cn(

@@ -14,13 +14,13 @@ export function Navbar({ user }: { user: SessionUser | null }) {
 
   return (
     <header className="sticky top-0 z-40 border-b bg-card">
-      <div className="container-page flex h-17 items-center gap-3 lg:gap-8">
+      <div className="container-page flex h-17 items-center gap-1 sm:gap-3 lg:gap-8">
         <Logo />
         <div className="hidden lg:block">
           <NavLinks />
         </div>
 
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+        <div className="ml-auto flex items-center sm:gap-2">
           <ThemeToggle />
           {showBag && <BagLink />}
           {user ? (

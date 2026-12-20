@@ -14,6 +14,12 @@ export async function getGearReviews(
   return toPaginated(result);
 }
 
+/** The backend has no "my reviews" route, so this looks in the gear's list. */
+export async function getReviewBy(customerId: string, gearItemId: string) {
+  const { items } = await getGearReviews(gearItemId, { limit: 1000 });
+  return items.find((review) => review.customerId === customerId);
+}
+
 export async function createReview(input: ReviewInput) {
   const { data } = await serverFetch<Review>("/reviews", {
     method: "POST",

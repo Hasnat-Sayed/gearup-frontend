@@ -34,9 +34,8 @@ export function StatusTrail({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute bottom-1/2 left-4 h-full -translate-x-1/2 border-l-2 sm:top-4 sm:right-1/2 sm:bottom-auto sm:left-auto sm:h-0 sm:w-full sm:translate-x-0 sm:border-t-2 sm:border-l-0",
+                  "absolute -top-10 left-4 h-14 -translate-x-1/2 border-l-2 sm:top-4 sm:right-1/2 sm:left-auto sm:h-0 sm:w-full sm:translate-x-0 sm:border-t-2 sm:border-l-0",
                   isDone ? "border-primary" : "border-dashed",
-                  index === STEPS.length - 1 && "bottom-4",
                 )}
               />
             )}
