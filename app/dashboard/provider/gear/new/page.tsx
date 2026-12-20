@@ -7,7 +7,7 @@ import { GearFormSkeleton } from "@/components/provider/gear-form-skeleton";
 import { SignalLost } from "@/components/shared/signal-lost";
 import { getCategories } from "@/services/categories";
 
-export const metadata: Metadata = { title: "Add gear | GearUp" };
+export const metadata: Metadata = { title: "Add gear" };
 
 export default function AddGearPage() {
   return (

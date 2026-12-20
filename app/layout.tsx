@@ -5,6 +5,7 @@ import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { PageProgressBar } from "@/components/layout/page-progress-bar";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({
@@ -19,9 +20,15 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "GearUp",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "GearUp | Rent outdoor gear by the day",
+    template: "%s | GearUp",
+  },
   description:
     "Rent kayaks, tents, bikes and gym kit from local providers, by the day.",
+  openGraph: { siteName: "GearUp", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PaymentsView } from "@/components/payments/payments-view";
 import { getOrderPeople } from "@/services/admin";
 
-export const metadata: Metadata = { title: "Payments | GearUp" };
+export const metadata: Metadata = { title: "Payments" };
 
 export default function AdminPaymentsPage({
   searchParams,

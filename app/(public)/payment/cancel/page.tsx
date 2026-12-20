@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { getListHref } from "@/lib/list-filters";
 
 export const metadata: Metadata = {
-  title: "Payment cancelled | GearUp",
+  title: "Payment cancelled",
   robots: { index: false },
 };
 

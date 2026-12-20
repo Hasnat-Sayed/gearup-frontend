@@ -7,7 +7,7 @@ import { OrdersView } from "@/components/orders/orders-view";
 import { Button } from "@/components/ui/button";
 import { getMyOrders } from "@/services/orders";
 
-export const metadata: Metadata = { title: "My rentals | GearUp" };
+export const metadata: Metadata = { title: "My rentals" };
 
 const BASE_PATH = "/dashboard/customer/orders";
 

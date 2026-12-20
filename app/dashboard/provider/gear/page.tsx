@@ -14,7 +14,7 @@ import { SignalLost } from "@/components/shared/signal-lost";
 import { getListHref, parsePage } from "@/lib/list-filters";
 import { getMyGearItems } from "@/services/gear";
 
-export const metadata: Metadata = { title: "Inventory | GearUp" };
+export const metadata: Metadata = { title: "Inventory" };
 
 const BASE_PATH = "/dashboard/provider/gear";
 const PAGE_SIZE = 8;

@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { getSession } from "@/lib/auth/get-session";
 import { getFirstName } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Dashboard | GearUp" };
+export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function CustomerDashboardPage() {
   const user = await getSession();

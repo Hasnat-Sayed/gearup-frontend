@@ -9,7 +9,7 @@ import { TopoBackground } from "@/components/shared/topo-background";
 import { getSession } from "@/lib/auth/get-session";
 
 export const metadata: Metadata = {
-  title: "Contact | GearUp",
+  title: "Contact",
   description: "Questions about renting or listing gear? Write to GearUp.",
 };
 

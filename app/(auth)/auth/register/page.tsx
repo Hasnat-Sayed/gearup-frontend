@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { RegisterForm } from "@/components/auth/register-form";
 import { TextLink } from "@/components/shared/text-link";
 
-export const metadata: Metadata = { title: "Create an account | GearUp" };
+export const metadata: Metadata = { title: "Create an account" };
 
 export default async function RegisterPage({
   searchParams,

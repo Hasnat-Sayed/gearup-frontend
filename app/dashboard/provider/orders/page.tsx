@@ -5,7 +5,7 @@ import { ProviderOrderList } from "@/components/provider/provider-order-list";
 import { EmptyState } from "@/components/shared/empty-state";
 import { getProviderOrders } from "@/services/orders";
 
-export const metadata: Metadata = { title: "Orders | GearUp" };
+export const metadata: Metadata = { title: "Orders" };
 
 export default function ProviderOrdersPage({
   searchParams,

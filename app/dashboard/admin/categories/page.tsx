@@ -12,7 +12,7 @@ import { SignalLost } from "@/components/shared/signal-lost";
 import { getAllGearItems } from "@/services/admin";
 import { getCategories } from "@/services/categories";
 
-export const metadata: Metadata = { title: "Categories | GearUp" };
+export const metadata: Metadata = { title: "Categories" };
 
 const EVERYTHING = 1000;
 

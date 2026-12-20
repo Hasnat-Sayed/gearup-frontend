@@ -4,7 +4,7 @@ import { BagView } from "@/components/bag/bag-view";
 import { TopoBackground } from "@/components/shared/topo-background";
 
 export const metadata: Metadata = {
-  title: "Rental bag | GearUp",
+  title: "Rental bag",
   robots: { index: false },
 };
 

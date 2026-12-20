@@ -8,7 +8,7 @@ import {
 import { TopoBackground } from "@/components/shared/topo-background";
 
 export const metadata: Metadata = {
-  title: "Your payment | GearUp",
+  title: "Your payment",
   robots: { index: false },
 };
 

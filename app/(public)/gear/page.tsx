@@ -21,7 +21,7 @@ import { getGearHref, parseGearFilters, toGearQuery } from "@/lib/gear-filters";
 import { getGearFilterOptions, getGearItems } from "@/services/gear";
 
 export const metadata: Metadata = {
-  title: "Browse gear | GearUp",
+  title: "Browse gear",
   description:
     "Search tents, kayaks, bikes and more from local providers, and rent them by the day.",
 };

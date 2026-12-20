@@ -18,7 +18,7 @@ import {
 } from "@/lib/user-filters";
 import { getUsers } from "@/services/admin";
 
-export const metadata: Metadata = { title: "Users | GearUp" };
+export const metadata: Metadata = { title: "Users" };
 
 const PAGE_SIZE = 10;
 

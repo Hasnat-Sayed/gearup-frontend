@@ -7,7 +7,7 @@ import {
 } from "@/components/admin/admin-overview";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 
-export const metadata: Metadata = { title: "Platform overview | GearUp" };
+export const metadata: Metadata = { title: "Platform overview" };
 
 export default function AdminDashboardPage() {
   return (

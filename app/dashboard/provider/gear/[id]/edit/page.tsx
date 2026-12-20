@@ -11,7 +11,7 @@ import { getSession } from "@/lib/auth/get-session";
 import { getCategories } from "@/services/categories";
 import { getFreshGearItem } from "@/services/gear";
 
-export const metadata: Metadata = { title: "Edit gear | GearUp" };
+export const metadata: Metadata = { title: "Edit gear" };
 
 export default async function EditGearPage({
   params,

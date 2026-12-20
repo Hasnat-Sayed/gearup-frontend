@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 import aboutPhoto from "@/public/images/about-tent.jpg";
 
 export const metadata: Metadata = {
-  title: "About | GearUp",
+  title: "About",
   description:
     "GearUp connects people who own outdoor and sports gear with people who need it for a few days.",
 };

@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { getListHref, parsePage, parseSearch } from "@/lib/list-filters";
 import { getAllGearItems } from "@/services/admin";
 
-export const metadata: Metadata = { title: "Gear listings | GearUp" };
+export const metadata: Metadata = { title: "Gear listings" };
 
 const BASE_PATH = "/dashboard/admin/gear";
 const PAGE_SIZE = 10;

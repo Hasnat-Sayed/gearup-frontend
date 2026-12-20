@@ -9,7 +9,7 @@ import {
 } from "@/components/provider/provider-overview";
 import { getSession } from "@/lib/auth/get-session";
 
-export const metadata: Metadata = { title: "Rental desk | GearUp" };
+export const metadata: Metadata = { title: "Rental desk" };
 
 export default async function ProviderDashboardPage() {
   const user = await getSession();

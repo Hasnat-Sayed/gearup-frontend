@@ -8,7 +8,7 @@ import { SignalLost } from "@/components/shared/signal-lost";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getMyProfile } from "@/services/users";
 
-export const metadata: Metadata = { title: "Profile | GearUp" };
+export const metadata: Metadata = { title: "Profile" };
 
 const GRID = "grid grid-cols-1 gap-6 xl:grid-cols-[20rem_minmax(0,1fr)]";
 

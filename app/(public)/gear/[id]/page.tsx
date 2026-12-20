@@ -31,9 +31,16 @@ export async function generateMetadata({
   params,
 }: PageProps<"/gear/[id]">): Promise<Metadata> {
   const gear = await loadGear((await params).id);
-  if (!gear) return { title: "Gear | GearUp" };
+  if (!gear) return { title: "Gear" };
 
-  return { title: `${gear.name} | GearUp`, description: gear.description };
+  const { name, description, images } = gear;
+  return {
+    title: name,
+    description,
+    ...(images[0] && {
+      openGraph: { siteName: "GearUp", type: "website", images: images[0] },
+    }),
+  };
 }
 
 export default async function GearDetailsPage({

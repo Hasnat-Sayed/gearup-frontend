@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { LoginForm } from "@/components/auth/login-form";
 import { TextLink } from "@/components/shared/text-link";
 
-export const metadata: Metadata = { title: "Log in | GearUp" };
+export const metadata: Metadata = { title: "Log in" };
 
 export default async function LoginPage({
   searchParams,

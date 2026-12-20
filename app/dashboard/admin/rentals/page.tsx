@@ -5,7 +5,7 @@ import { OrdersView } from "@/components/orders/orders-view";
 import { EmptyState } from "@/components/shared/empty-state";
 import { getAllRentals } from "@/services/admin";
 
-export const metadata: Metadata = { title: "Rentals | GearUp" };
+export const metadata: Metadata = { title: "Rentals" };
 
 const BASE_PATH = "/dashboard/admin/rentals";
 

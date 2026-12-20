@@ -9,7 +9,7 @@ type Props = PageProps<"/dashboard/customer/orders/[id]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  return { title: `Order ${formatOrderNumber(id)} | GearUp` };
+  return { title: `Order ${formatOrderNumber(id)}` };
 }
 
 export default async function OrderPage({ params }: Props) {

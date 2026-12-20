@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { SessionProvider } from "@/components/auth/session-provider";
@@ -12,6 +13,8 @@ import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { TopoBackground } from "@/components/shared/topo-background";
 import { Badge } from "@/components/ui/badge";
 import { getSession } from "@/lib/auth/get-session";
+
+export const metadata: Metadata = { robots: { index: false } };
 
 export default async function DashboardLayout({
   children,
