@@ -2,11 +2,11 @@ import { Pencil } from "lucide-react";
 import Link from "next/link";
 
 import { GearImage } from "@/components/gear/gear-image";
+import { StockBar } from "@/components/gear/stock-bar";
 import { DeleteGearButton } from "@/components/provider/delete-gear-button";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatPrice } from "@/lib/format";
-import { cn } from "@/lib/utils";
 import type { InventoryItem } from "@/types/gear";
 
 const CARD = "divide-y overflow-hidden rounded-2xl border bg-card shadow-card";
@@ -29,8 +29,6 @@ export function InventoryList({ gear }: { gear: InventoryItem[] }) {
 
 function InventoryRow({ item }: { item: InventoryItem }) {
   const { id, name, images, category, pricePerDay } = item;
-  const { quantityAvailable, quantityTotal } = item;
-  const share = quantityTotal > 0 ? quantityAvailable / quantityTotal : 0;
 
   return (
     <div className="flex items-center gap-4">
@@ -61,23 +59,11 @@ function InventoryRow({ item }: { item: InventoryItem }) {
           </span>{" "}
           / day
         </p>
-        <div className="w-full max-w-36 text-sm md:w-36">
-          <p>
-            {quantityAvailable} of {quantityTotal} free
-          </p>
-          <span
-            aria-hidden="true"
-            className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-muted"
-          >
-            <span
-              className={cn(
-                "block h-full rounded-full",
-                share > 0 && "bg-primary",
-              )}
-              style={{ width: `${share * 100}%` }}
-            />
-          </span>
-        </div>
+        <StockBar
+          available={item.quantityAvailable}
+          total={item.quantityTotal}
+          className="w-full max-w-36 md:w-36"
+        />
       </div>
 
       <div className="flex shrink-0 flex-col md:flex-row">

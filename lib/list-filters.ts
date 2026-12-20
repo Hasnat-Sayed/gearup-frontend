@@ -23,11 +23,22 @@ export function parsePage(value: string | string[] | undefined) {
   return Number.isInteger(page) && page > 0 ? Math.min(page, 1000) : 1;
 }
 
+export function parseSearch(value: string | string[] | undefined) {
+  return String(value ?? "")
+    .trim()
+    .slice(0, 100);
+}
+
 export function getListHref(
   basePath: string,
-  { status, page = 1 }: Partial<ListFilters<string>>,
+  {
+    search,
+    status,
+    page = 1,
+  }: Partial<ListFilters<string>> & { search?: string },
 ) {
   const params = new URLSearchParams();
+  if (search) params.set("search", search);
   if (status) params.set("status", status);
   if (page > 1) params.set("page", String(page));
 

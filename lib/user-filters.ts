@@ -1,5 +1,5 @@
 import { ROLE_LABELS } from "@/components/layout/nav-config";
-import { parsePage } from "@/lib/list-filters";
+import { parsePage, parseSearch } from "@/lib/list-filters";
 import { USER_STATUS } from "@/lib/user-status";
 import type { ActiveStatus, Role } from "@/types/user";
 
@@ -18,9 +18,7 @@ export function parseUserFilters(
   const status = String(params.status ?? "");
 
   return {
-    search: String(params.search ?? "")
-      .trim()
-      .slice(0, 100),
+    search: parseSearch(params.search),
     role: isKeyOf(ROLE_LABELS, role) ? role : "",
     status: isKeyOf(USER_STATUS, status) ? status : "",
     page: parsePage(params.page),

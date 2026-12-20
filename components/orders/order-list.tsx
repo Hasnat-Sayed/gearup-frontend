@@ -8,7 +8,7 @@ import { formatPeriod, formatPrice } from "@/lib/format";
 import { formatOrderNumber } from "@/lib/order-status";
 import type { OrderWithItems } from "@/types/order";
 
-const CARD = "divide-y overflow-hidden rounded-2xl border bg-card shadow-card";
+const CARD = "overflow-hidden rounded-2xl border bg-card shadow-card";
 
 type ListedOrder = OrderWithItems & { customer?: { name: string } };
 
@@ -20,17 +20,28 @@ export function OrderList({
   basePath: string;
 }) {
   return (
-    <ul className={CARD}>
-      {orders.map((order, index) => (
-        <li
-          key={order.id}
-          style={{ "--rise-delay": `${index * 45}ms` } as React.CSSProperties}
-          className="rise [--rise-time:450ms]"
-        >
-          <OrderRow order={order} href={`${basePath}/${order.id}`} />
-        </li>
-      ))}
-    </ul>
+    <div className={CARD}>
+      <div
+        aria-hidden="true"
+        className="hidden gap-4 border-b bg-secondary/60 px-5 py-3 text-sm font-medium text-muted-foreground sm:flex"
+      >
+        <span className="flex-1">Order</span>
+        <span className="w-26">Status</span>
+        <span className="w-20 text-right">Total</span>
+        <span className="w-4.5" />
+      </div>
+      <ul className="divide-y">
+        {orders.map((order, index) => (
+          <li
+            key={order.id}
+            style={{ "--rise-delay": `${index * 45}ms` } as React.CSSProperties}
+            className="rise [--rise-time:450ms]"
+          >
+            <OrderRow order={order} href={`${basePath}/${order.id}`} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -74,7 +85,9 @@ function OrderRow({ order, href }: { order: ListedOrder; href: string }) {
           </span>
         </span>
         <span className="flex items-center gap-4">
-          <StatusBadge status={status} className="sm:order-first" />
+          <span className="sm:w-26">
+            <StatusBadge status={status} />
+          </span>
           <span className="font-semibold sm:w-20 sm:text-right">
             {formatPrice(totalAmount)}
           </span>
@@ -91,7 +104,11 @@ function OrderRow({ order, href }: { order: ListedOrder; href: string }) {
 
 export function OrderListSkeleton() {
   return (
-    <div role="status" aria-label="Loading orders" className={CARD}>
+    <div
+      role="status"
+      aria-label="Loading orders"
+      className={`${CARD} divide-y`}
+    >
       {[1, 2, 3, 4].map((row) => (
         <div key={row} className="flex items-center gap-4 p-4 sm:px-5">
           <Skeleton className="size-14 rounded-xl" />
