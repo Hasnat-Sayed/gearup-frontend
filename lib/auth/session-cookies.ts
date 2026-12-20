@@ -26,6 +26,14 @@ export async function saveSession(tokens: {
   cookieStore.set(REFRESH_TOKEN, tokens.refreshToken, refreshTokenOptions);
 }
 
+export async function getRefreshToken() {
+  return (await cookies()).get(REFRESH_TOKEN)?.value;
+}
+
+export async function saveAccessToken(accessToken: string) {
+  (await cookies()).set(ACCESS_TOKEN, accessToken, accessTokenOptions);
+}
+
 export async function clearSession() {
   const cookieStore = await cookies();
   cookieStore.delete(ACCESS_TOKEN);
