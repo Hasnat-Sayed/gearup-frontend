@@ -11,12 +11,16 @@ export function parseListFilters<Status extends string>(
   isStatus: (value: string) => value is Status,
 ): ListFilters<Status> {
   const status = String(params.status ?? "");
-  const page = Number(params.page);
 
   return {
     status: isStatus(status) ? status : undefined,
-    page: Number.isInteger(page) && page > 0 ? Math.min(page, 1000) : 1,
+    page: parsePage(params.page),
   };
+}
+
+export function parsePage(value: string | string[] | undefined) {
+  const page = Number(value);
+  return Number.isInteger(page) && page > 0 ? Math.min(page, 1000) : 1;
 }
 
 export function getListHref(
