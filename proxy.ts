@@ -12,6 +12,8 @@ import type { SessionUser } from "@/utils/jwt";
 
 const AUTH_PAGES = ["/auth/login", "/auth/register"];
 
+const MEMBER_AREAS = ["/dashboard", "/payment/success"];
+
 const ROLE_AREAS: Record<string, Role> = {
   "/dashboard/customer": "CUSTOMER",
   "/dashboard/provider": "PROVIDER",
@@ -51,7 +53,7 @@ function getRedirectPath(request: NextRequest, user: SessionUser | null) {
     return requestedPath ?? getDashboardPath(user.role);
   }
 
-  if (!isWithin(pathname, "/dashboard")) return null;
+  if (!MEMBER_AREAS.some((path) => isWithin(pathname, path))) return null;
 
   if (!user) {
     const redirectTo = encodeURIComponent(pathname + search);
