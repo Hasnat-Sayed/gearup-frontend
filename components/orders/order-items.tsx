@@ -18,7 +18,7 @@ export function OrderItems({
   reviewerId?: string;
 }) {
   return (
-    <section className="rounded-2xl border bg-card p-5 shadow-card">
+    <section className="min-w-0 p-5">
       <h2 className="font-semibold">Gear in this order</h2>
       <ul className="mt-2 divide-y">
         {items.map(({ id, gearItem, quantity, pricePerDay, subtotal }) => (

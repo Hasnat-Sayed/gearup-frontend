@@ -27,7 +27,9 @@ function DotBadge({
   extraClassName?: string;
 }) {
   return (
-    <Badge className={cn(className, extraClassName)}>
+    <Badge
+      className={cn("border border-current/30", className, extraClassName)}
+    >
       <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
       {label}
     </Badge>

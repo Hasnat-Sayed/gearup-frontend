@@ -7,10 +7,14 @@ import { runAction } from "@/lib/actions/run-action";
 import { ApiError } from "@/lib/api/api-error";
 import { CACHE_TAGS } from "@/lib/api/cache-tags";
 import { idSchema } from "@/lib/validations/id";
-import { gearIdsSchema, orderSchema } from "@/lib/validations/order";
+import {
+  gearIdsSchema,
+  nextStatusSchema,
+  orderSchema,
+} from "@/lib/validations/order";
 import { getGearItem } from "@/services/gear";
-import { cancelOrder, createOrder } from "@/services/orders";
-import type { OrderInput } from "@/types/order";
+import { cancelOrder, createOrder, updateOrderStatus } from "@/services/orders";
+import type { NextOrderStatus, OrderInput } from "@/types/order";
 
 export async function placeOrderAction(input: OrderInput) {
   return runAction(async () => {
@@ -34,6 +38,23 @@ export async function cancelOrderAction(orderId: string) {
       await cancelOrder(id);
     } finally {
       // Also shows the new status when the provider confirmed in the meantime.
+      updateTag(CACHE_TAGS.gear);
+    }
+  });
+}
+
+export async function updateOrderStatusAction(
+  orderId: string,
+  nextStatus: NextOrderStatus,
+) {
+  return runAction(async () => {
+    const id = parseInput(idSchema, orderId);
+    const status = parseInput(nextStatusSchema, nextStatus);
+
+    try {
+      await updateOrderStatus(id, status);
+    } finally {
+      // Returned gear is free again. After an error, this shows the real status.
       updateTag(CACHE_TAGS.gear);
     }
   });

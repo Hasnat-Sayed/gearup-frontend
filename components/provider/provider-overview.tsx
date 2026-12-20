@@ -6,7 +6,8 @@ import {
   StatStripSkeleton,
 } from "@/components/dashboard/stat-strip";
 import { StatusBars } from "@/components/dashboard/status-bars";
-import { OrderList, OrderListSkeleton } from "@/components/orders/order-list";
+import { OrderListSkeleton } from "@/components/orders/order-list";
+import { ProviderOrderList } from "@/components/provider/provider-order-list";
 import { EmptyState } from "@/components/shared/empty-state";
 import { SignalLost } from "@/components/shared/signal-lost";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -116,10 +117,7 @@ export async function ProviderOverview({ providerId }: { providerId: string }) {
             )}
           </div>
           {waiting.length > 0 ? (
-            <OrderList
-              orders={waiting.slice(0, SHOWN)}
-              basePath={ORDERS_PATH}
-            />
+            <ProviderOrderList orders={waiting.slice(0, SHOWN)} />
           ) : (
             <EmptyState
               title="All caught up"

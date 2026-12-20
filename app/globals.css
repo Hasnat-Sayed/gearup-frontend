@@ -103,6 +103,19 @@
   --trail-4: #1c3f34;
   --trail-5: #122c24;
 
+  --color-status-placed: #33270f;
+  --color-status-placed-foreground: #f5c565;
+  --color-status-confirmed: #172a42;
+  --color-status-confirmed-foreground: #93bff5;
+  --color-status-paid: #282142;
+  --color-status-paid-foreground: #bfaef7;
+  --color-status-picked-up: #14321f;
+  --color-status-picked-up-foreground: #86d9a8;
+  --color-status-returned: #24302b;
+  --color-status-returned-foreground: #b3c1ba;
+  --color-status-cancelled: #3b1f1b;
+  --color-status-cancelled-foreground: #f5a094;
+
   --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 36px -18px rgb(0 0 0 / 0.8);
 }
 
@@ -162,6 +175,7 @@
   --color-available: #2f9466;
   --color-unavailable: #8a948f;
 
+  --color-lake: #2b62ad;
   --color-status-placed: #fef3dc;
   --color-status-placed-foreground: #8a5300;
   --color-status-confirmed: #e3eefc;

@@ -14,10 +14,7 @@ export function StatusTrail({
   const next = reached + 1;
 
   return (
-    <ol
-      aria-label="Order progress"
-      className="flex flex-col rounded-2xl border bg-card px-5 py-6 shadow-card sm:flex-row sm:px-7"
-    >
+    <ol aria-label="Order progress" className="flex">
       {STEPS.map((step, index) => {
         const isDone = index <= reached;
 
@@ -28,13 +25,13 @@ export function StatusTrail({
             style={
               { "--rise-delay": `${index * 120}ms` } as React.CSSProperties
             }
-            className="relative flex items-center gap-3.5 pb-6 last:pb-0 sm:flex-1 sm:flex-col sm:gap-2.5 sm:pb-0"
+            className="relative flex min-w-0 flex-1 flex-col items-center gap-2"
           >
             {index > 0 && (
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute -top-10 left-4 h-14 -translate-x-1/2 border-l-2 sm:top-4 sm:right-1/2 sm:left-auto sm:h-0 sm:w-full sm:translate-x-0 sm:border-t-2 sm:border-l-0",
+                  "absolute top-4 right-1/2 w-full border-t-2",
                   isDone ? "border-primary" : "border-dashed",
                 )}
               />
@@ -52,7 +49,9 @@ export function StatusTrail({
             </span>
             <span
               className={cn(
-                "text-sm",
+                "text-sm whitespace-nowrap",
+                // Phones have no room for five labels, so only show this one.
+                index !== reached && "max-sm:sr-only",
                 isDone || index === next
                   ? "font-medium"
                   : "text-muted-foreground",
