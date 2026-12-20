@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { useRentalDates } from "@/components/rental/rental-dates-provider";
 import { useRental } from "@/components/rental/rental-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -10,7 +11,8 @@ import { cn } from "@/lib/utils";
 export const RENT_PANEL_ID = "rent";
 
 export function RentButton({ className }: { className?: string }) {
-  const { dates, days, openCalendar } = useRental();
+  const { addToBag } = useRental();
+  const { days, openCalendar } = useRentalDates();
 
   const label = (
     <>
@@ -23,7 +25,7 @@ export function RentButton({ className }: { className?: string }) {
     document
       .getElementById(RENT_PANEL_ID)
       ?.scrollIntoView({ block: "nearest" });
-    openCalendar(dates.start ? "end" : "start");
+    openCalendar();
   }
 
   return (
@@ -32,7 +34,7 @@ export function RentButton({ className }: { className?: string }) {
       variant="brand"
       size="lg"
       className={cn("group/rent", className)}
-      onClick={days > 0 ? undefined : askForDates}
+      onClick={days > 0 ? addToBag : askForDates}
     >
       {days > 0 ? <Link href="/bag">{label}</Link> : label}
     </Button>

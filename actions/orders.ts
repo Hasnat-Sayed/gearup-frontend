@@ -1,0 +1,55 @@
+"use server";
+
+import { updateTag } from "next/cache";
+
+import { parseInput } from "@/lib/actions/parse-input";
+import { runAction } from "@/lib/actions/run-action";
+import { ApiError } from "@/lib/api/api-error";
+import { CACHE_TAGS } from "@/lib/api/cache-tags";
+import { gearIdsSchema, orderSchema } from "@/lib/validations/order";
+import { getGearItem } from "@/services/gear";
+import { createOrder } from "@/services/orders";
+import type { OrderInput } from "@/types/order";
+
+export async function placeOrderAction(input: OrderInput) {
+  return runAction(async () => {
+    const order = parseInput(orderSchema, input);
+
+    try {
+      const { id, startDate, endDate, totalAmount } = await createOrder(order);
+      return { id, startDate, endDate, totalAmount };
+    } finally {
+      // A refused order means the stock shown was old, so refresh it then too.
+      updateTag(CACHE_TAGS.gear);
+    }
+  });
+}
+
+/** The current price and stock of gear that was saved in a bag earlier. */
+export async function getBagGearAction(gearIds: string[]) {
+  return runAction(async () => {
+    const ids = parseInput(gearIdsSchema, gearIds);
+    const results = await Promise.allSettled(ids.map(getGearItem));
+
+    return ids.flatMap((gearId, index) => {
+      const result = results[index];
+
+      if (result.status === "fulfilled") {
+        const { name, images, pricePerDay, quantityAvailable, provider } =
+          result.value;
+        return {
+          gearId,
+          name,
+          image: images[0],
+          pricePerDay: Number(pricePerDay),
+          unitsFree: quantityAvailable,
+          provider: { id: provider.id, name: provider.name },
+        };
+      }
+
+      const { reason } = result;
+      const isDeleted = reason instanceof ApiError && reason.status === 404;
+      return isDeleted ? { gearId, unitsFree: 0 } : [];
+    });
+  });
+}

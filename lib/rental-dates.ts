@@ -5,6 +5,8 @@ export type RentalDates = {
   end: string | null;
 };
 
+export const NO_DATES: RentalDates = { start: null, end: null };
+
 const DAY_IN_MS = 86_400_000;
 
 const rentalDayFormat = new Intl.DateTimeFormat("en-GB", {
@@ -32,6 +34,11 @@ export function countRentalDays({ start, end }: RentalDates) {
 
 export function formatRentalDay(rentalDay: string) {
   return rentalDayFormat.format(new Date(rentalDay));
+}
+
+export function formatDateRange({ start, end }: RentalDates) {
+  if (!start || !end) return "No dates yet";
+  return `${formatRentalDay(start)} to ${formatRentalDay(end)}`;
 }
 
 export function formatDays(days: number) {

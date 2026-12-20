@@ -2,77 +2,61 @@
 
 import { createContext, useContext, useState } from "react";
 
-import { countRentalDays, type RentalDates } from "@/lib/rental-dates";
-
-export type DateField = "start" | "end";
+import { RentalDatesProvider } from "@/components/rental/rental-dates-provider";
+import { NO_DATES, type RentalDates } from "@/lib/rental-dates";
+import { type BagGear, useBag } from "@/stores/bag";
 
 type RentalContextValue = {
-  pricePerDay: number;
-  unitsFree: number;
-  dates: RentalDates;
+  gear: BagGear;
   units: number;
-  days: number;
-  total: number;
-  /** The date the open calendar is asking for. Null means it is closed. */
-  pickingDate: DateField | null;
-  openCalendar: (field?: DateField) => void;
-  closeCalendar: () => void;
-  pickDay: (day: string) => void;
   setUnits: (units: number) => void;
+  bagStatus: "new" | "changed" | "saved";
+  addToBag: () => void;
 };
 
 const RentalContext = createContext<RentalContextValue | null>(null);
 
 export function RentalProvider({
-  pricePerDay,
-  unitsFree,
+  gear,
   children,
 }: {
-  pricePerDay: number;
-  unitsFree: number;
+  gear: BagGear;
   children: React.ReactNode;
 }) {
-  const [dates, setDates] = useState<RentalDates>({ start: null, end: null });
-  const [chosenUnits, setUnits] = useState(1);
-  const [pickingDate, setPickingDate] = useState<DateField | null>(null);
+  const items = useBag((bag) => bag.items);
+  const putItem = useBag((bag) => bag.putItem);
+  const [chosenUnits, setUnits] = useState<number | null>(null);
+  const [chosenDates, setDates] = useState<RentalDates | null>(null);
 
-  const days = countRentalDays(dates);
+  const bagItem = items.find(({ gearId }) => gearId === gear.gearId);
+
   // Other renters can take units while this page is open.
-  const units = Math.min(chosenUnits, Math.max(unitsFree, 1));
+  const units = Math.min(
+    chosenUnits ?? bagItem?.units ?? 1,
+    Math.max(gear.unitsFree, 1),
+  );
+  // Gear for the same trip usually needs the same dates, so suggest those.
+  const dates =
+    chosenDates ?? bagItem?.dates ?? items.at(-1)?.dates ?? NO_DATES;
 
-  function openCalendar(field: DateField = "start") {
-    setPickingDate(dates.start ? field : "start");
-  }
-
-  function pickDay(day: string) {
-    const { start, end } = dates;
-
-    if (pickingDate === "end" && start && day > start) {
-      setDates({ start, end: day });
-      setPickingDate(null);
-      return;
-    }
-    setDates({ start: day, end: end && end > day ? end : null });
-    setPickingDate("end");
-  }
+  const isSaved =
+    bagItem?.units === units &&
+    bagItem.dates.start === dates.start &&
+    bagItem.dates.end === dates.end;
 
   return (
     <RentalContext
       value={{
-        pricePerDay,
-        unitsFree,
-        dates,
+        gear,
         units,
-        days,
-        total: pricePerDay * units * days,
-        pickingDate,
-        openCalendar,
-        closeCalendar: () => setPickingDate(null),
-        pickDay,
         setUnits,
+        bagStatus: !bagItem ? "new" : isSaved ? "saved" : "changed",
+        addToBag: () => putItem({ ...gear, units, dates }),
       }}
     >
-      {children}
+      <RentalDatesProvider dates={dates} onChange={setDates}>
+        {children}
+      </RentalDatesProvider>
     </RentalContext>
   );
 }

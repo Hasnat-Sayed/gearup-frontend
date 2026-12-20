@@ -55,8 +55,14 @@ export default async function GearDetailsPage({
   return (
     <RentalProvider
       key={gear.id}
-      pricePerDay={Number(gear.pricePerDay)}
-      unitsFree={gear.quantityAvailable}
+      gear={{
+        gearId: gear.id,
+        name: gear.name,
+        image: gear.images[0],
+        pricePerDay: Number(gear.pricePerDay),
+        unitsFree: gear.quantityAvailable,
+        provider: { id: gear.provider.id, name: gear.provider.name },
+      }}
     >
       <GearDetailsLayout
         gallery={<GearGallery images={gear.images} name={gear.name} />}

@@ -5,17 +5,19 @@ import Link from "next/link";
 
 import { useSession } from "@/components/auth/session-provider";
 import { PriceTag } from "@/components/gear/price-tag";
+import { AddToBagButton } from "@/components/rental/add-to-bag-button";
 import { DateRangeField } from "@/components/rental/date-range-field";
 import { RENT_PANEL_ID, RentButton } from "@/components/rental/rent-button";
+import { useRentalDates } from "@/components/rental/rental-dates-provider";
 import { useRental } from "@/components/rental/rental-provider";
 import { UnitsStepper } from "@/components/rental/units-stepper";
 import { IconTile } from "@/components/shared/icon-tile";
 import { Button } from "@/components/ui/button";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, formatUnits } from "@/lib/format";
 import { formatDays } from "@/lib/rental-dates";
 
 export function RentPanel({ similarHref }: { similarHref: string }) {
-  const { pricePerDay, unitsFree } = useRental();
+  const { pricePerDay, unitsFree } = useRental().gear;
   const user = useSession();
   const canRent = !user || user.role === "CUSTOMER";
 
@@ -57,13 +59,27 @@ export function RentPanel({ similarHref }: { similarHref: string }) {
 }
 
 function RentFields() {
-  const { pricePerDay, units, days, total } = useRental();
+  const { gear, units, setUnits } = useRental();
+  const { days } = useRentalDates();
+  const total = gear.pricePerDay * units * days;
 
   return (
     <>
       <div className="mt-5 grid gap-4">
         <DateRangeField />
-        <UnitsStepper />
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-medium">Units</p>
+            <p className="text-xs text-muted-foreground">
+              {gear.unitsFree} free to book
+            </p>
+          </div>
+          <UnitsStepper
+            units={units}
+            unitsFree={gear.unitsFree}
+            onChange={setUnits}
+          />
+        </div>
       </div>
 
       <div className="ticket-cut -mx-5 my-5" />
@@ -73,8 +89,8 @@ function RentFields() {
           <dl className="grid gap-2">
             <div className="flex justify-between gap-3 text-sm text-muted-foreground">
               <dt>
-                {formatPrice(pricePerDay)} × {units}{" "}
-                {units === 1 ? "unit" : "units"} × {formatDays(days)}
+                {formatPrice(gear.pricePerDay)} × {formatUnits(units)} ×{" "}
+                {formatDays(days)}
               </dt>
               <dd>{formatPrice(total)}</dd>
             </div>
@@ -92,7 +108,10 @@ function RentFields() {
         )}
       </div>
 
-      <RentButton className="mt-4 hidden w-full lg:flex" />
+      <div className="mt-4 hidden gap-2.5 lg:grid">
+        <RentButton />
+        <AddToBagButton />
+      </div>
 
       <p className="mt-4 flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
         <ShieldCheck

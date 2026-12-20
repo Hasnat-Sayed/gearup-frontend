@@ -15,6 +15,14 @@ export function formatPrice(amount: number | string) {
   return priceFormat.format(Number(amount));
 }
 
+export function formatUnits(units: number) {
+  return `${units} ${units === 1 ? "unit" : "units"}`;
+}
+
+export function formatOrders(orders: number) {
+  return `${orders} ${orders === 1 ? "order" : "orders"}`;
+}
+
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",

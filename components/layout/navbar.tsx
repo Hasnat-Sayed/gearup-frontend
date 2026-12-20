@@ -1,6 +1,6 @@
-import { Backpack } from "lucide-react";
 import Link from "next/link";
 
+import { BagLink } from "@/components/layout/bag-link";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { NavLinks } from "@/components/layout/nav-links";
 import { UserMenu } from "@/components/layout/user-menu";
@@ -22,13 +22,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
-          {showBag && (
-            <Button asChild variant="ghost" size="icon">
-              <Link href="/bag" aria-label="Rental bag">
-                <Backpack className="size-5.5" />
-              </Link>
-            </Button>
-          )}
+          {showBag && <BagLink />}
           {user ? (
             <UserMenu user={user} />
           ) : (
