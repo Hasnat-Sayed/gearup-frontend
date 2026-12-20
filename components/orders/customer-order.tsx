@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { CancelOrderButton } from "@/components/orders/cancel-order-button";
 import { OrderItems } from "@/components/orders/order-items";
+import { PayButton } from "@/components/orders/pay-button";
 import { StatusTrail } from "@/components/orders/status-trail";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { formatDate, formatPrice } from "@/lib/format";
@@ -12,6 +13,7 @@ import {
   formatDays,
   formatRentalDay,
 } from "@/lib/rental-dates";
+import { cn } from "@/lib/utils";
 import type { OrderDetails } from "@/types/order";
 
 type StatusCopy = { title: string; text: (order: OrderDetails) => string };
@@ -54,6 +56,7 @@ export function CustomerOrder({ order }: { order: OrderDetails }) {
     Math.ceil(countRentalDays({ start: startDate, end: endDate })),
   );
   const isPaid = payment?.status === "COMPLETED";
+  const isDue = status === "CONFIRMED" && !isPaid;
 
   const facts = [
     ["Pick up", formatRentalDay(startDate)],
@@ -98,7 +101,12 @@ export function CustomerOrder({ order }: { order: OrderDetails }) {
       <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <OrderItems items={items} days={days} />
 
-        <aside className="rounded-2xl border bg-card p-5 shadow-card">
+        <aside
+          className={cn(
+            "rounded-2xl border bg-card p-5 shadow-card",
+            isDue && "max-xl:order-first",
+          )}
+        >
           <h2 className="font-semibold">Rental</h2>
           <dl className="mt-3 grid gap-2.5 text-sm">
             {facts.map(([label, value]) => (
@@ -110,9 +118,26 @@ export function CustomerOrder({ order }: { order: OrderDetails }) {
           </dl>
           <div className="ticket-cut -mx-5 my-5" />
           <p className="flex items-baseline justify-between gap-4 font-semibold">
-            {isPaid ? "Total paid" : "Total"}
-            <span className="text-xl">{formatPrice(totalAmount)}</span>
+            {isPaid ? "Total paid" : isDue ? "Amount due" : "Total"}
+            <span className={isDue ? "heading text-4xl" : "text-xl"}>
+              {formatPrice(totalAmount)}
+            </span>
           </p>
+          {isDue && (
+            <div className="mt-5">
+              {payment?.status === "FAILED" && (
+                <p className="mb-3 text-sm">
+                  Your last payment wasn&apos;t finished. You can try again.
+                </p>
+              )}
+              <PayButton orderId={id} />
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                You&apos;ll pay on Stripe&apos;s secure page, then come back
+                here. This is a demo, so use the test card 4242 4242 4242 4242
+                with any future date and CVC.
+              </p>
+            </div>
+          )}
           {status === "PLACED" && (
             <div className="mt-5">
               <CancelOrderButton orderId={id} />
