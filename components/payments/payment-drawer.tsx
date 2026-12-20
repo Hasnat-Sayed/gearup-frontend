@@ -27,15 +27,21 @@ import {
 import { formatOrderNumber } from "@/lib/order-status";
 import { formatPaymentMethod } from "@/lib/payment-status";
 import type { OrderItem } from "@/types/order";
-import type { PaymentDetails, PaymentListItem } from "@/types/payment";
+import type {
+  OrderPeople,
+  PaymentDetails,
+  PaymentListItem,
+} from "@/types/payment";
 
 export function PaymentDrawer({
   payment,
+  people,
   ordersPath,
   canPay,
   children,
 }: {
   payment: PaymentListItem;
+  people?: OrderPeople;
   ordersPath: string;
   canPay?: boolean;
   children: React.ReactNode;
@@ -45,6 +51,12 @@ export function PaymentDrawer({
     canPay && status !== "COMPLETED" && rentalOrder.status === "CONFIRMED";
 
   const facts = [
+    ...(people
+      ? [
+          ["Renter", people.renter],
+          ["Provider", people.provider],
+        ]
+      : []),
     ["Rental", formatPeriod(rentalOrder.startDate, rentalOrder.endDate)],
     ["Started on", formatDate(createdAt)],
     ...(paidAt

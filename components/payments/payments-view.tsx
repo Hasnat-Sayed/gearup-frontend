@@ -20,7 +20,7 @@ import {
 } from "@/lib/list-filters";
 import { isPaymentStatus, PAYMENT_STATUS } from "@/lib/payment-status";
 import { getPayments } from "@/services/payments";
-import type { PaymentStatus } from "@/types/payment";
+import type { OrderPeople, PaymentStatus } from "@/types/payment";
 
 const PAGE_SIZE = 8;
 
@@ -31,6 +31,7 @@ type PaymentsViewProps = {
   text: string;
   emptyText: string;
   canPay?: boolean;
+  getPeople?: () => Promise<Map<string, OrderPeople>>;
 };
 
 /** The payments page of every role. The backend picks whose payments to send. */
@@ -69,12 +70,14 @@ async function Results({
   orders,
   emptyText,
   canPay,
+  getPeople,
 }: Omit<PaymentsViewProps, "searchParams" | "text"> & {
   filters: ListFilters<PaymentStatus>;
 }) {
-  const payments = await getPayments({ ...filters, limit: PAGE_SIZE }).catch(
-    () => null,
-  );
+  const [payments, people] = await Promise.all([
+    getPayments({ ...filters, limit: PAGE_SIZE }).catch(() => null),
+    getPeople?.().catch(() => undefined),
+  ]);
   if (!payments) return <SignalLost />;
 
   const { totalPages } = payments.meta;
@@ -107,6 +110,7 @@ async function Results({
         payments={payments.items}
         ordersPath={orders.href}
         canPay={canPay}
+        people={people}
       />
       <Pagination
         page={filters.page}

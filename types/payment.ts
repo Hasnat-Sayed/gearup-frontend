@@ -19,6 +19,8 @@ export type PaymentListItem = Payment & {
   rentalOrder: Pick<Order, "id" | "status" | "startDate" | "endDate">;
 };
 
+export type OrderPeople = { renter: string; provider: string };
+
 export type PaymentDetails = Payment & { rentalOrder: OrderWithItems };
 
 export type ConfirmedPayment = Payment & { rentalOrder: Order };
