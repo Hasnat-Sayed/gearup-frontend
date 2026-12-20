@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 
-export function RetryButton() {
+export function RetryButton({ onRetry }: { onRetry?: () => void }) {
   const router = useRouter();
   const [isLoading, startLoading] = useTransition();
 
@@ -14,7 +14,7 @@ export function RetryButton() {
     <Button
       aria-busy={isLoading}
       disabled={isLoading}
-      onClick={() => startLoading(() => router.refresh())}
+      onClick={() => startLoading(() => (onRetry ?? router.refresh)())}
     >
       {isLoading ? <LoaderCircle className="animate-spin" /> : <RotateCw />}
       {isLoading ? "Trying again…" : "Try again"}

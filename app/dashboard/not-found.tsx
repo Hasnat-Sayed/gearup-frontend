@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 export default function DashboardNotFound() {
   return (
     <EmptyState
+      as="h1"
       title="Off the trail"
       text="There is no page at this address. Head back and pick another way."
     >
