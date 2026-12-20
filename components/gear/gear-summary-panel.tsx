@@ -1,8 +1,7 @@
 import { createElement } from "react";
-import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
-import { PriceTag } from "@/components/gear/price-tag";
+import { RentPanel } from "@/components/rental/rent-panel";
 import { StarRating } from "@/components/reviews/star-rating";
 import { getCategoryIcon } from "@/lib/category-icon";
 import { getGearHref } from "@/lib/gear-filters";
@@ -68,23 +67,7 @@ export function GearSummaryPanel({ gear }: { gear: GearDetails }) {
         </a>
       )}
 
-      <div className="mt-6 rounded-2xl border bg-card p-5 shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <PriceTag
-            pricePerDay={gear.pricePerDay}
-            className="py-2 pr-4 pl-6 text-lg"
-          />
-          <p className="text-sm text-muted-foreground">Minimum 1 day</p>
-        </div>
-        <p className="mt-4 flex gap-2.5 border-t pt-4 text-sm leading-relaxed text-muted-foreground">
-          <ShieldCheck
-            className="mt-0.5 size-4.5 shrink-0 text-primary"
-            aria-hidden="true"
-          />
-          You only pay once the provider confirms, and the payment is handled by
-          Stripe.
-        </p>
-      </div>
+      <RentPanel similarHref={getGearHref({ category: category.name })} />
     </>
   );
 }

@@ -18,7 +18,7 @@ export default function GearDetailsLoading() {
             <Skeleton className="mt-4 h-9 w-full sm:h-11" />
             <Skeleton className="mt-2 h-9 w-2/3 sm:h-11" />
             <Skeleton className="mt-4 h-5 w-44" />
-            <Skeleton className="mt-6 h-38 rounded-2xl" />
+            <Skeleton className="mt-6 h-105 rounded-2xl" />
           </>
         }
       >

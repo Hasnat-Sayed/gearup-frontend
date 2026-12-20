@@ -10,6 +10,8 @@ import {
   SimilarGear,
   SimilarGearSkeleton,
 } from "@/components/gear/similar-gear";
+import { RentBar } from "@/components/rental/rent-bar";
+import { RentalProvider } from "@/components/rental/rental-provider";
 import { ReviewsSection } from "@/components/reviews/reviews-section";
 import { SignalLost } from "@/components/shared/signal-lost";
 import { ApiError } from "@/lib/api/api-error";
@@ -51,7 +53,11 @@ export default async function GearDetailsPage({
   }
 
   return (
-    <>
+    <RentalProvider
+      key={gear.id}
+      pricePerDay={Number(gear.pricePerDay)}
+      unitsFree={gear.quantityAvailable}
+    >
       <GearDetailsLayout
         gallery={<GearGallery images={gear.images} name={gear.name} />}
         summary={<GearSummaryPanel gear={gear} />}
@@ -72,6 +78,7 @@ export default async function GearDetailsPage({
       <Suspense fallback={<SimilarGearSkeleton />}>
         <SimilarGear gear={gear} />
       </Suspense>
-    </>
+      <RentBar />
+    </RentalProvider>
   );
 }

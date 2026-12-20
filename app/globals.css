@@ -334,6 +334,34 @@
   }
 }
 
+@utility ticket-cut {
+  position: relative;
+  border-top: 2px dashed var(--border);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -0.75rem;
+    width: 0.6875rem;
+    height: 1.375rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+  }
+
+  &::before {
+    left: -1px;
+    border-left: 0;
+    border-radius: 0 1rem 1rem 0;
+  }
+
+  &::after {
+    right: -1px;
+    border-right: 0;
+    border-radius: 1rem 0 0 1rem;
+  }
+}
+
 @utility grow-bar {
   transform-origin: left;
   scale: var(--trail-seen) 1;
