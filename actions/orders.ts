@@ -6,9 +6,13 @@ import { parseInput } from "@/lib/actions/parse-input";
 import { runAction } from "@/lib/actions/run-action";
 import { ApiError } from "@/lib/api/api-error";
 import { CACHE_TAGS } from "@/lib/api/cache-tags";
-import { gearIdsSchema, orderSchema } from "@/lib/validations/order";
+import {
+  gearIdsSchema,
+  orderIdSchema,
+  orderSchema,
+} from "@/lib/validations/order";
 import { getGearItem } from "@/services/gear";
-import { createOrder } from "@/services/orders";
+import { cancelOrder, createOrder } from "@/services/orders";
 import type { OrderInput } from "@/types/order";
 
 export async function placeOrderAction(input: OrderInput) {
@@ -20,6 +24,19 @@ export async function placeOrderAction(input: OrderInput) {
       return { id, startDate, endDate, totalAmount };
     } finally {
       // A refused order means the stock shown was old, so refresh it then too.
+      updateTag(CACHE_TAGS.gear);
+    }
+  });
+}
+
+export async function cancelOrderAction(orderId: string) {
+  return runAction(async () => {
+    const id = parseInput(orderIdSchema, orderId);
+
+    try {
+      await cancelOrder(id);
+    } finally {
+      // Also shows the new status when the provider confirmed in the meantime.
       updateTag(CACHE_TAGS.gear);
     }
   });
