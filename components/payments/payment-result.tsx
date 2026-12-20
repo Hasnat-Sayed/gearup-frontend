@@ -32,6 +32,7 @@ export async function PaymentResult({ sessionId }: { sessionId: string }) {
   if (payment === "unknown") {
     return (
       <EmptyState
+        as="h1"
         title="We can't find this payment"
         text="The link may be incomplete, or it belongs to another account. Your rentals show what is paid."
       >
@@ -43,6 +44,7 @@ export async function PaymentResult({ sessionId }: { sessionId: string }) {
   if (payment === "unreachable") {
     return (
       <EmptyState
+        as="h1"
         title="Still checking your payment"
         text="GearUp isn't answering right now. If you paid, your payment is safe with Stripe, so please don't pay again."
       >
@@ -55,6 +57,7 @@ export async function PaymentResult({ sessionId }: { sessionId: string }) {
   if (payment.status !== "COMPLETED") {
     return (
       <EmptyState
+        as="h1"
         title="This payment isn't finished"
         text="Stripe hasn't confirmed it yet. Check again in a moment, or go back to your order."
       >

@@ -23,7 +23,10 @@ export default async function DashboardLayout({
     <SessionProvider user={user}>
       <SkipLink />
       <div className="flex flex-1">
-        <aside className="sticky top-0 hidden h-dvh w-62 shrink-0 flex-col overflow-y-auto border-r bg-card px-3.5 pb-3.5 lg:flex">
+        <aside
+          aria-label="Sidebar"
+          className="sticky top-0 hidden h-dvh w-62 shrink-0 flex-col overflow-y-auto border-r bg-card px-3.5 pb-3.5 lg:flex"
+        >
           <div className="flex h-17 shrink-0 items-center justify-between px-1.5">
             <Logo />
             <Badge>{ROLE_LABELS[user.role]}</Badge>

@@ -16,6 +16,7 @@ export default function PaymentCancelPage() {
     <div className="mx-auto w-full max-w-xl px-5 py-12 sm:py-16">
       <TopoBackground pattern="valley" />
       <EmptyState
+        as="h1"
         title="You left before paying"
         text="No money was taken. Your gear is still held, so you can pay whenever you're ready."
       >

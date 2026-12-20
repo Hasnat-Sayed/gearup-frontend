@@ -33,11 +33,11 @@ export function UserMenu({ user }: { user: SessionUser }) {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
-        aria-label={`Account menu for ${user.name}`}
         aria-busy={isLoggingOut}
         className="flex size-11 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-tint-lilac text-sm font-semibold transition-colors hover:border-primary/40 aria-busy:opacity-60 data-[state=open]:border-primary/40"
       >
-        {getInitials(user.name)}
+        <span aria-hidden="true">{getInitials(user.name)}</span>
+        <span className="sr-only">Account menu for {user.name}</span>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="w-64">

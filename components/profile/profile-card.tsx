@@ -32,15 +32,12 @@ export function ProfileCard({ user }: { user: User }) {
       </div>
       <dl className="mt-5 grid gap-4 border-t pt-5 text-sm sm:grid-cols-3 xl:grid-cols-1">
         {facts.map(({ icon: Icon, label, value }) => (
-          <div key={label} className="flex items-start gap-3">
-            <Icon
-              className="mt-0.5 size-4.5 shrink-0 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <div className="min-w-0">
-              <dt className="text-muted-foreground">{label}</dt>
-              <dd className="mt-0.5 font-medium wrap-anywhere">{value}</dd>
-            </div>
+          <div key={label}>
+            <dt className="flex items-center gap-3 text-muted-foreground">
+              <Icon className="size-4.5 shrink-0" aria-hidden="true" />
+              {label}
+            </dt>
+            <dd className="mt-0.5 pl-7.5 font-medium wrap-anywhere">{value}</dd>
           </div>
         ))}
       </dl>

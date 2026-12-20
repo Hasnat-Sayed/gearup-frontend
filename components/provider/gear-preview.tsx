@@ -27,7 +27,7 @@ export function GearPreview({
   const units = quantityTotal || 0;
 
   return (
-    <aside className="xl:sticky xl:top-24">
+    <aside aria-label="Preview" className="xl:sticky xl:top-24">
       <h2 className="text-sm font-medium">Live preview</h2>
       <div className="mt-2.5 max-w-sm rounded-2xl border bg-card p-3 shadow-card">
         <div className="relative aspect-16/10 overflow-hidden rounded-xl">

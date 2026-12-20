@@ -77,7 +77,10 @@ export default async function GearPage({ searchParams }: PageProps<"/gear">) {
             </Suspense>
           </aside>
 
-          <section aria-label="Gear" className="min-w-0">
+          <section aria-labelledby="results" className="min-w-0">
+            <h2 id="results" className="sr-only">
+              Results
+            </h2>
             <ResultsLoader skeleton={<GearResultsSkeleton />}>
               <Suspense key={resultsKey} fallback={<GearResultsSkeleton />}>
                 <GearResults filters={filters} gear={gear} />
