@@ -1,7 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
+import {
+  AdminOverview,
+  AdminOverviewSkeleton,
+} from "@/components/admin/admin-overview";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { SectionCards } from "@/components/dashboard/section-cards";
 
 export const metadata: Metadata = { title: "Platform overview | GearUp" };
 
@@ -12,7 +16,9 @@ export default function AdminDashboardPage() {
         title="Platform overview"
         text="Accounts, listings and rentals across GearUp."
       />
-      <SectionCards role="ADMIN" />
+      <Suspense fallback={<AdminOverviewSkeleton />}>
+        <AdminOverview />
+      </Suspense>
     </>
   );
 }

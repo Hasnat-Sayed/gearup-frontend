@@ -386,6 +386,16 @@
   }
 }
 
+@utility grow-up {
+  transform-origin: bottom;
+  scale: 1 var(--trail-seen);
+
+  @variant motion-safe {
+    transition: scale calc(var(--trail-seen) * 900ms) ease-in-out
+      calc(var(--trail-seen) * var(--stop-at, 0) * 1s);
+  }
+}
+
 @utility pulse-ring {
   position: relative;
 

@@ -11,7 +11,7 @@ import { ProviderOrderList } from "@/components/provider/provider-order-list";
 import { EmptyState } from "@/components/shared/empty-state";
 import { SignalLost } from "@/components/shared/signal-lost";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatPrice, formatUnits } from "@/lib/format";
+import { formatUnits } from "@/lib/format";
 import { getListHref } from "@/lib/list-filters";
 import type { OrderStatus } from "@/lib/order-status";
 import { getMyGearItems } from "@/services/gear";
@@ -94,7 +94,8 @@ export async function ProviderOverview({ providerId }: { providerId: string }) {
           },
           {
             label: "Earned",
-            value: formatPrice(earned),
+            value: earned,
+            isPrice: true,
             text: "From paid orders",
             icon: Banknote,
             tint: "bg-tint-lilac",

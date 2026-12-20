@@ -10,11 +10,13 @@ import type { OrderWithItems } from "@/types/order";
 
 const CARD = "divide-y overflow-hidden rounded-2xl border bg-card shadow-card";
 
+type ListedOrder = OrderWithItems & { customer?: { name: string } };
+
 export function OrderList({
   orders,
   basePath,
 }: {
-  orders: OrderWithItems[];
+  orders: ListedOrder[];
   basePath: string;
 }) {
   return (
@@ -32,8 +34,9 @@ export function OrderList({
   );
 }
 
-function OrderRow({ order, href }: { order: OrderWithItems; href: string }) {
-  const { id, items, startDate, endDate, totalAmount, status } = order;
+function OrderRow({ order, href }: { order: ListedOrder; href: string }) {
+  const { id, items, customer, startDate, endDate, totalAmount, status } =
+    order;
   const names = items
     .map(({ quantity, gearItem }) => `${quantity} × ${gearItem.name}`)
     .join(", ");
@@ -65,8 +68,9 @@ function OrderRow({ order, href }: { order: OrderWithItems; href: string }) {
           <span className="line-clamp-2 font-semibold wrap-anywhere sm:line-clamp-1">
             {names}
           </span>
-          <span className="mt-0.5 block text-sm text-muted-foreground">
-            {formatOrderNumber(id)}, {formatPeriod(startDate, endDate)}
+          <span className="mt-0.5 block text-sm text-muted-foreground wrap-anywhere">
+            {formatOrderNumber(id)}, {customer && `${customer.name}, `}
+            {formatPeriod(startDate, endDate)}
           </span>
         </span>
         <span className="flex items-center gap-4">

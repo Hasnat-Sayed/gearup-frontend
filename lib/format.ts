@@ -19,6 +19,16 @@ export function formatPrice(amount: number | string) {
   return priceFormat.format(Number(amount));
 }
 
+const shortPriceFormat = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+});
+
+export function formatShortPrice(amount: number) {
+  return shortPriceFormat.format(amount);
+}
+
 export function formatUnits(units: number) {
   return `${units} ${units === 1 ? "unit" : "units"}`;
 }
@@ -42,6 +52,14 @@ const dayFormat = new Intl.DateTimeFormat("en-GB", {
 
 export function formatPeriod(start: string, end: string) {
   return `${dayFormat.format(new Date(start))} to ${formatDate(end)}`;
+}
+
+export function formatMonth(date: string, style: "short" | "long" = "short") {
+  return new Date(date).toLocaleDateString("en-GB", {
+    month: style,
+    year: style === "long" ? "numeric" : undefined,
+    timeZone: "UTC",
+  });
 }
 
 export function formatDate(date: string) {

@@ -9,7 +9,6 @@ import { OrderList, OrderListSkeleton } from "@/components/orders/order-list";
 import { EmptyState } from "@/components/shared/empty-state";
 import { SignalLost } from "@/components/shared/signal-lost";
 import { Button } from "@/components/ui/button";
-import { formatPrice } from "@/lib/format";
 import { getListHref } from "@/lib/list-filters";
 import type { OrderStatus } from "@/lib/order-status";
 import { getMyOrders } from "@/services/orders";
@@ -70,7 +69,8 @@ export async function CustomerOverview() {
           },
           {
             label: "Total spent",
-            value: formatPrice(spent),
+            value: spent,
+            isPrice: true,
             text: "Completed payments",
             icon: Banknote,
             tint: "bg-tint-lilac",

@@ -1,12 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 
+import { CountUp } from "@/components/dashboard/count-up";
 import { IconTile } from "@/components/shared/icon-tile";
 import { Skeleton } from "@/components/ui/skeleton";
 
 type Stat = {
   label: string;
-  value: string | number;
+  value: number;
+  isPrice?: boolean;
   text: string;
   icon: LucideIcon;
   tint: string;
@@ -19,7 +21,7 @@ const GRID =
 export function StatStrip({ stats }: { stats: Stat[] }) {
   return (
     <ul className={GRID}>
-      {stats.map(({ label, value, text, icon, tint, href }, index) => (
+      {stats.map(({ label, value, isPrice, text, icon, tint, href }, index) => (
         <li key={label} className="bg-card">
           <Link
             href={href}
@@ -35,7 +37,7 @@ export function StatStrip({ stats }: { stats: Stat[] }) {
               }
               className="rise mt-2 block heading text-2xl sm:mt-4 sm:text-3xl"
             >
-              {value}
+              <CountUp value={value} isPrice={isPrice} delay={index * 0.06} />
             </span>
             <span className="mt-1.5 hidden text-sm sm:block text-muted-foreground">
               {text}

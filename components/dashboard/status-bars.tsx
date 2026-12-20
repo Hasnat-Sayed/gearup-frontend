@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/dashboard/count-up";
 import {
   isOrderStatus,
   ORDER_STATUS,
@@ -27,7 +28,9 @@ export function StatusBars({
     <section className="trail-scene rounded-2xl border bg-card p-5 shadow-card">
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="font-semibold">Orders by status</h2>
-        <p className="text-sm text-muted-foreground">{total} total</p>
+        <p className="text-sm text-muted-foreground">
+          <CountUp value={total} /> total
+        </p>
       </div>
       <ul className="mt-5 grid gap-3.5 text-sm">
         {statuses.map((status, index) => (
@@ -44,7 +47,9 @@ export function StatusBars({
                 />
               </span>
             </span>
-            <span className="w-7 text-right font-medium">{values[index]}</span>
+            <span className="w-7 text-right font-medium">
+              <CountUp value={values[index]} />
+            </span>
           </li>
         ))}
       </ul>
