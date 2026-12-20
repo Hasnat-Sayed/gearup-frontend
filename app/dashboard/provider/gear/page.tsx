@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { AddGearButton } from "@/components/provider/add-gear-button";
 import {
   InventoryList,
   InventoryListSkeleton,
@@ -28,7 +29,9 @@ export default async function InventoryPage({
       <DashboardHeader
         title="Inventory"
         text="Everything you rent out, newest first."
-      />
+      >
+        <AddGearButton />
+      </DashboardHeader>
       <div className="mt-7 grid gap-6">
         <Suspense key={page} fallback={<InventoryListSkeleton />}>
           <Inventory page={page} />
@@ -54,7 +57,9 @@ async function Inventory({ page }: { page: number }) {
       <EmptyState
         title="Nothing listed yet"
         text="Gear you add will show up here, with its price and stock."
-      />
+      >
+        <AddGearButton />
+      </EmptyState>
     );
   }
 

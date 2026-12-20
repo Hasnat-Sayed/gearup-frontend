@@ -1,7 +1,9 @@
+import { Pencil } from "lucide-react";
 import Link from "next/link";
 
 import { GearImage } from "@/components/gear/gear-image";
 import { DeleteGearButton } from "@/components/provider/delete-gear-button";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -78,7 +80,22 @@ function InventoryRow({ item }: { item: InventoryItem }) {
         </div>
       </div>
 
-      <DeleteGearButton gearId={id} gearName={name} />
+      <div className="flex shrink-0 flex-col md:flex-row">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="group/edit text-muted-foreground hover:text-foreground"
+          asChild
+        >
+          <Link
+            href={`/dashboard/provider/gear/${id}/edit`}
+            aria-label={`Edit ${name}`}
+          >
+            <Pencil className="size-4.5 transition-[scale] duration-400 ease-in-out group-hover/edit:scale-115 motion-reduce:transition-none" />
+          </Link>
+        </Button>
+        <DeleteGearButton gearId={id} gearName={name} />
+      </div>
     </div>
   );
 }

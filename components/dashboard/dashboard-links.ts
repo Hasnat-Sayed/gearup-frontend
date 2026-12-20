@@ -3,6 +3,7 @@ import {
   CreditCard,
   LayoutDashboard,
   type LucideIcon,
+  Plus,
   Shapes,
   Tent,
   UserRound,
@@ -62,6 +63,12 @@ export const DASHBOARD_LINKS: Record<Role, DashboardLink[]> = {
       label: "Inventory",
       icon: Tent,
       text: "Add gear, change prices and keep stock right.",
+    },
+    {
+      href: "/dashboard/provider/gear/new",
+      label: "Add gear",
+      icon: Plus,
+      text: "List something new for renters.",
     },
     {
       href: "/dashboard/provider/orders",

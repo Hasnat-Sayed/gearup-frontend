@@ -14,9 +14,12 @@ export function useActiveLink(links: { href: string; exact?: boolean }[]) {
     setClicked(null);
   }
 
-  const active = links.find(({ href, exact }) =>
-    exact ? pathname === href : pathname.startsWith(href),
-  )?.href;
+  // The longest match wins: "Add gear" lives inside "Inventory".
+  const active = links
+    .filter(({ href, exact }) =>
+      exact ? pathname === href : pathname.startsWith(href),
+    )
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return {
     active,

@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { ImagePlus, LoaderCircle, RotateCw, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { GearImage } from "@/components/gear/gear-image";
 import { PhotoLinkField } from "@/components/provider/photo-link-field";
-import {
-  type PhotoUpload,
-  usePhotoUploads,
+import type {
+  PhotoUpload,
+  PhotoUploader,
 } from "@/components/provider/use-photo-uploads";
 import { IconTile } from "@/components/shared/icon-tile";
 import { getFileProblem, MAX_PHOTOS, PHOTO_TYPES } from "@/lib/photos";
@@ -20,24 +20,19 @@ const TILE =
 type PhotoPickerProps = {
   photos: string[];
   onChange: (update: (photos: string[]) => string[]) => void;
-  onUploadingChange?: (isUploading: boolean) => void;
+  uploader: PhotoUploader;
   error?: string;
 };
 
 export function PhotoPicker({
   photos,
+  uploader,
   onChange,
-  onUploadingChange,
   error,
 }: PhotoPickerProps) {
   const errorId = useId();
-  const { uploads, previews, add, retry, remove } = usePhotoUploads(addPhoto);
+  const { uploads, previews, add, retry, remove } = uploader;
   const room = MAX_PHOTOS - photos.length - uploads.length;
-  const isUploading = uploads.some(({ hasFailed }) => !hasFailed);
-
-  useEffect(() => {
-    onUploadingChange?.(isUploading);
-  }, [isUploading, onUploadingChange]);
 
   function addPhoto(url: string) {
     onChange((current) => [...current, url]);
@@ -70,11 +65,11 @@ export function PhotoPicker({
         <ul className="mt-3 flex flex-wrap gap-3">
           {photos.map((url, index) => (
             <li key={url} className={TILE}>
-              {previews[url] ? (
-                <LocalPhoto src={previews[url]} alt={`Photo ${index + 1}`} />
-              ) : (
-                <GearImage src={url} alt={`Photo ${index + 1}`} sizes="8rem" />
-              )}
+              <GearImage
+                src={previews[url] ?? url}
+                alt={`Photo ${index + 1}`}
+                sizes="8rem"
+              />
               {index === 0 ? (
                 <span className="absolute bottom-1.5 left-1.5 rounded-full bg-white/90 px-2 py-0.5 text-xs font-medium text-black">
                   Cover
@@ -182,7 +177,7 @@ function UploadTile({
 }) {
   return (
     <li className={TILE}>
-      <LocalPhoto src={preview} alt="" className="opacity-40" />
+      <GearImage src={preview} alt="" sizes="8rem" className="opacity-40" />
       {hasFailed ? (
         <button
           type="button"
@@ -203,17 +198,6 @@ function UploadTile({
       )}
       <RemoveButton label={`Remove ${file.name}`} onClick={onRemove} />
     </li>
-  );
-}
-
-function LocalPhoto({ src, alt, className }: React.ComponentProps<"img">) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- already on this device
-    <img
-      src={src}
-      alt={alt}
-      className={cn("size-full object-cover", className)}
-    />
   );
 }
 

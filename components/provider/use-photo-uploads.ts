@@ -15,6 +15,8 @@ export type PhotoUpload = {
   hasFailed: boolean;
 };
 
+export type PhotoUploader = ReturnType<typeof usePhotoUploads>;
+
 export function usePhotoUploads(onUploaded: (url: string) => void) {
   const [uploads, setUploads] = useState<PhotoUpload[]>([]);
   // Photos by their new address, shown until ImgBB is ready to serve them.
@@ -56,7 +58,9 @@ export function usePhotoUploads(onUploaded: (url: string) => void) {
     URL.revokeObjectURL(preview);
   }
 
-  return { uploads, previews, add, retry, remove };
+  const isUploading = uploads.some(({ hasFailed }) => !hasFailed);
+
+  return { uploads, previews, isUploading, add, retry, remove };
 }
 
 async function sendPhoto(file: File) {

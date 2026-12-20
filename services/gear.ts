@@ -60,6 +60,14 @@ export async function getGearItem(id: string) {
   return data;
 }
 
+/** Skips the cache, so an edit never starts from an old price or stock. */
+export async function getFreshGearItem(id: string) {
+  const { data } = await serverFetch<GearDetails>(
+    `/gear-items/${encodeURIComponent(id)}`,
+  );
+  return data;
+}
+
 export async function getMyGearItems(
   query: { page?: number; limit?: number } = {},
 ) {
