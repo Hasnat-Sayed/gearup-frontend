@@ -9,7 +9,6 @@ import { getGearItems } from "@/services/gear";
 
 const MAX_ITEMS = 4;
 
-/** The newest gear. Shows nothing if the gear can't load. */
 export async function FreshGear() {
   const items = await getNewestGear();
   if (items.length === 0) return null;
@@ -41,7 +40,6 @@ export async function FreshGear() {
   );
 }
 
-/** Holds the space while the gear loads, so the page doesn't jump. */
 export function FreshGearSkeleton() {
   return (
     <div className="container-page py-10 sm:py-12">

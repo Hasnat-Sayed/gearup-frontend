@@ -21,17 +21,14 @@ const GRID = "grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3";
 
 type GearResultsProps = {
   filters: GearFilters;
-  /** Still loading when it gets here. It becomes null if the gear can't load. */
   gear: Promise<Paginated<GearListItem> | null>;
 };
 
-/** The gear cards and page numbers. */
 export async function GearResults({ filters, gear }: GearResultsProps) {
   const result = await gear;
 
   if (!result) return <SignalLost />;
 
-  // An old link can point past the last page, so go to the last one instead.
   const lastPage = result.meta.totalPages;
   if (lastPage > 0 && filters.page > lastPage) {
     redirect(getGearHref({ ...filters, page: lastPage }));
@@ -43,7 +40,6 @@ export async function GearResults({ filters, gear }: GearResultsProps) {
     <>
       <div className={GRID}>
         {result.items.map((item, index) => (
-          // The cards come in one after another.
           <div
             key={item.id}
             className="rise [--rise-time:500ms]"
@@ -110,7 +106,6 @@ export function GearResultsSkeleton() {
   );
 }
 
-/** For example: 2 items for "tent" in Camping, available now. */
 export async function GearSummary({ filters, gear }: GearResultsProps) {
   const result = await gear;
   if (!result) return "The gear couldn't load.";
@@ -134,7 +129,6 @@ export async function GearSummary({ filters, gear }: GearResultsProps) {
     .join("");
 }
 
-/** The text of the button that closes the filters on phones. */
 export async function ShowResultsLabel({
   gear,
 }: Pick<GearResultsProps, "gear">) {

@@ -22,7 +22,6 @@ export const SORT_OPTIONS = {
 
 export type SortOption = keyof typeof SORT_OPTIONS;
 
-/** What the browse page is showing. It is stored in the URL. */
 export type GearFilters = {
   search: string;
   category: string;
@@ -41,7 +40,6 @@ const MAX_PAGE = 1000;
 const MAX_SEARCH_LENGTH = 100;
 const MAX_PRICE = 100_000;
 
-/** Every filter in the filter card, switched off. */
 export const NO_FILTERS = {
   category: "",
   brand: "",
@@ -80,7 +78,6 @@ export function parseGearFilters(params: SearchParams): GearFilters {
   };
 }
 
-/** The browse page's address for these filters. Defaults are left out. */
 export function getGearHref(filters: Partial<GearFilters>) {
   const { search, category, brand, minPrice, maxPrice } = filters;
   const { availableOnly, sort, page } = filters;
@@ -99,7 +96,6 @@ export function getGearHref(filters: Partial<GearFilters>) {
   return query ? `/gear?${query}` : "/gear";
 }
 
-/** Turns the filters into what the backend expects. */
 export function toGearQuery(filters: GearFilters): GearQuery {
   return {
     searchTerm: filters.search,
@@ -114,18 +110,15 @@ export function toGearQuery(filters: GearFilters): GearQuery {
   };
 }
 
-/** Reads a typed price. Anything that isn't a price above 0 means no limit. */
 export function parsePrice(text: string) {
   const price = Math.round(Number(text) * 100) / 100;
   return price > 0 ? Math.min(price, MAX_PRICE) : undefined;
 }
 
-/** Swaps the two prices if the lowest one is above the highest one. */
 export function orderPrices(min?: number, max?: number) {
   return min && max && min > max ? [max, min] : [min, max];
 }
 
-/** For example "$5 to $40", or an empty text without a price filter. */
 export function getPriceLabel({ minPrice, maxPrice }: GearFilters) {
   if (minPrice && maxPrice) {
     return `${formatPrice(minPrice)} to ${formatPrice(maxPrice)}`;
@@ -135,7 +128,6 @@ export function getPriceLabel({ minPrice, maxPrice }: GearFilters) {
   return "";
 }
 
-/** How many filters of the filter card are on. The search isn't in it. */
 export function countFilters(filters: GearFilters) {
   return [
     filters.category,

@@ -10,7 +10,6 @@ import {
 } from "@/lib/page-progress";
 import { cn } from "@/lib/utils";
 
-/** A thin line at the top of the window while a slow page opens. */
 export function PageProgressBar() {
   const progress = useSyncExternalStore(
     subscribeToPageProgress,
@@ -20,7 +19,6 @@ export function PageProgressBar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // The address changes at the moment the new page is on screen.
   useEffect(() => finishPageProgress(), [pathname, searchParams]);
 
   return (

@@ -7,10 +7,6 @@ import { GearImage } from "@/components/gear/gear-image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-/**
- * All photos of one gear item. The photos sit side by side in a row that
- * scrolls, so phones can swipe it. The arrows and small photos scroll it too.
- */
 export function GearGallery({
   images,
   name,
@@ -23,7 +19,6 @@ export function GearGallery({
   const target = useRef<number | null>(null);
   const [active, setActive] = useState(0);
 
-  // With no photos, GearImage draws the mountains instead.
   const photos = images.length > 0 ? images : [undefined];
   const hasMany = photos.length > 1;
 
@@ -140,7 +135,6 @@ function ArrowButton({
   children,
 }: {
   label: string;
-  /** There is no photo further this way. */
   isLast: boolean;
   onClick: () => void;
   children: React.ReactNode;

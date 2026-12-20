@@ -6,7 +6,6 @@ import { getReadyGear } from "@/components/home/get-ready-gear";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
 
-/** The newest gear you can rent. Shows nothing if there is none. */
 export async function JustListedCard() {
   const { newest: gear } = await getReadyGear();
   if (!gear) return null;

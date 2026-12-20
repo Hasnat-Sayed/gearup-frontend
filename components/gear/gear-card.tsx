@@ -5,7 +5,6 @@ import { GearImage } from "@/components/gear/gear-image";
 import { PriceTag } from "@/components/gear/price-tag";
 import type { GearListItem } from "@/types/gear";
 
-/** One gear item in a grid. The whole card opens its details page. */
 export function GearCard({ gear }: { gear: GearListItem }) {
   return (
     <article className="group relative">
@@ -28,7 +27,6 @@ export function GearCard({ gear }: { gear: GearListItem }) {
       </div>
 
       <h3 className="mt-3 font-semibold">
-        {/* The ::after covers the card, so a click anywhere opens the link. */}
         <Link
           href={`/gear/${gear.id}`}
           title={gear.name}
@@ -44,7 +42,6 @@ export function GearCard({ gear }: { gear: GearListItem }) {
   );
 }
 
-/** For example "Trek, Cycling, 2 reviews". */
 function getSummary({ brand, category, _count }: GearListItem) {
   const reviews =
     _count.reviews > 0 &&

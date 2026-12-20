@@ -1,7 +1,6 @@
 import { StatusBadge } from "@/components/shared/status-badge";
 import type { OrderStatus } from "@/lib/order-status";
 
-// Where each order status sits on the trail, in percent of the picture.
 const stops: { status: OrderStatus; left: number; top: number }[] = [
   { status: "PLACED", left: 10, top: 74 },
   { status: "CONFIRMED", left: 30, top: 60 },
@@ -10,11 +9,6 @@ const stops: { status: OrderStatus; left: number; top: number }[] = [
   { status: "RETURNED", left: 90, top: 62 },
 ];
 
-/**
- * A mountain trail with one stop per order status. The trail draws itself when
- * you scroll to it, with CSS only (see trail-* in globals.css). The steps
- * below it carry the same facts, so screen readers skip the picture.
- */
 export function TrailScene() {
   return (
     <div aria-hidden="true" className="trail-scene relative h-38 md:h-75">

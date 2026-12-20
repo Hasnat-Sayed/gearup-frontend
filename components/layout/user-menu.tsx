@@ -25,7 +25,6 @@ export function UserMenu({ user }: { user: SessionUser }) {
 
   function handleLogout() {
     startLogout(async () => {
-      // On success the action opens the home page, so only failures return.
       const result = await callAction(logoutAction);
       if (result && !result.ok) showActionError(result);
     });

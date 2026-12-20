@@ -10,14 +10,11 @@ import {
   SimilarGear,
   SimilarGearSkeleton,
 } from "@/components/gear/similar-gear";
+import { ReviewsSection } from "@/components/reviews/reviews-section";
 import { SignalLost } from "@/components/shared/signal-lost";
 import { ApiError } from "@/lib/api/api-error";
 import { getGearItem } from "@/services/gear";
 
-/**
- * Null means the backend didn't answer. `cache` lets the page and its title
- * share one request.
- */
 const loadGear = cache(async (id: string) => {
   try {
     return await getGearItem(id);
@@ -39,8 +36,11 @@ export async function generateMetadata({
 
 export default async function GearDetailsPage({
   params,
+  searchParams,
 }: PageProps<"/gear/[id]">) {
   const gear = await loadGear((await params).id);
+
+  const reviewsPage = Number((await searchParams).reviews);
 
   if (!gear) {
     return (
@@ -63,6 +63,12 @@ export default async function GearDetailsPage({
         <h2 className="mt-8 mb-3 text-lg font-semibold">Details</h2>
         <GearSpecs gear={gear} />
       </GearDetailsLayout>
+      <ReviewsSection
+        gear={gear}
+        requestedPage={
+          Number.isInteger(reviewsPage) && reviewsPage > 0 ? reviewsPage : 1
+        }
+      />
       <Suspense fallback={<SimilarGearSkeleton />}>
         <SimilarGear gear={gear} />
       </Suspense>

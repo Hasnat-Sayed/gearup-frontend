@@ -1,7 +1,3 @@
-/**
- * Places the parts of the details page. Phones show them one under another.
- * On wide screens the summary stays in view beside the photos.
- */
 export function GearDetailsLayout({
   gallery,
   summary,

@@ -12,7 +12,6 @@ const TINTS = [
   "bg-tint-blush",
 ];
 
-/** One link per category. Shows nothing if the categories can't load. */
 export async function ActivityLinks() {
   const categories = await getCategories().catch(() => []);
   if (categories.length === 0) return null;
@@ -20,7 +19,6 @@ export async function ActivityLinks() {
   return (
     <section className="container-page pt-4 pb-6">
       <h2 className="font-semibold">Shop by activity</h2>
-      {/* Phones scroll this row sideways. Wider screens wrap it. */}
       <ul className="-mx-5 mt-3 flex [scrollbar-width:none] gap-2.5 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {categories.map(({ id, name }, index) => {
           const Icon = getCategoryIcon(name);

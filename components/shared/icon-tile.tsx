@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/** An icon on a tinted square. It grows when its parent `group` is hovered. */
 export function IconTile({
   icon: Icon,
   size = "default",

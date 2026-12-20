@@ -1,4 +1,3 @@
-/** A compass. Its needle swings around, then settles on north. */
 export function CompassArt({ className }: { className?: string }) {
   return (
     <svg

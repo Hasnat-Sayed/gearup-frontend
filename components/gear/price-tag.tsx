@@ -1,7 +1,6 @@
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-/** An orange label, shaped like a paper price tag. */
 export function PriceTag({
   pricePerDay,
   className,

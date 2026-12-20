@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** "2 of 3 free", shown on top of a gear photo. */
 export function AvailabilityBadge({
   available,
   total,

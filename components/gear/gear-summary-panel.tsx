@@ -3,14 +3,16 @@ import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { PriceTag } from "@/components/gear/price-tag";
+import { StarRating } from "@/components/reviews/star-rating";
 import { getCategoryIcon } from "@/lib/category-icon";
 import { getGearHref } from "@/lib/gear-filters";
+import { formatReviewCount, getRatingSummary } from "@/lib/rating";
 import { cn } from "@/lib/utils";
 import type { GearDetails } from "@/types/gear";
 
-/** The name, price and stock, beside the photos on wide screens. */
 export function GearSummaryPanel({ gear }: { gear: GearDetails }) {
   const { category, provider, quantityAvailable, quantityTotal } = gear;
+  const rating = getRatingSummary(gear.reviews);
   const isFree = quantityAvailable > 0;
 
   return (
@@ -53,6 +55,18 @@ export function GearSummaryPanel({ gear }: { gear: GearDetails }) {
           {provider.name}
         </strong>
       </p>
+      {rating.total > 0 && (
+        <a
+          href="#reviews"
+          className="mt-3 inline-flex items-center gap-2 text-sm"
+        >
+          <StarRating rating={rating.average} />
+          <span className="font-semibold">{rating.average.toFixed(1)}</span>
+          <span className="animated-underline text-muted-foreground">
+            {formatReviewCount(rating.total)}
+          </span>
+        </a>
+      )}
 
       <div className="mt-6 rounded-2xl border bg-card p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-3">

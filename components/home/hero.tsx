@@ -5,7 +5,6 @@ import { HeroShowcase } from "@/components/home/hero-showcase";
 import { ReadyCount } from "@/components/home/ready-count";
 import { TopoBackground } from "@/components/shared/topo-background";
 
-/** The headline and search show at once. The live parts stream in after. */
 export function Hero() {
   return (
     <section className="relative isolate">

@@ -10,7 +10,6 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 const [name, domain] = CONTACT_EMAIL.split("@");
 
-/** The email address, with a button to copy it. */
 export function EmailCard() {
   const [isCopied, setIsCopied] = useState(false);
 
@@ -36,7 +35,6 @@ export function EmailCard() {
         href={`mailto:${CONTACT_EMAIL}`}
         className="min-w-0 flex-1 font-semibold wrap-anywhere hover:underline hover:underline-offset-4"
       >
-        {/* On narrow phones the address may only break after the @. */}
         {name}@<wbr />
         {domain}
       </a>

@@ -1,6 +1,5 @@
 import { CompassArt } from "@/components/shared/compass-art";
 
-/** Shown when there is nothing to list. Put the next steps in children. */
 export function EmptyState({
   title,
   text,

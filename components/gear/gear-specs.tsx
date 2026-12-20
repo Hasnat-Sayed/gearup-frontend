@@ -22,7 +22,6 @@ type Spec = {
   value: React.ReactNode;
 };
 
-/** The facts about one gear item. Brand and activity open similar gear. */
 export function GearSpecs({ gear }: { gear: GearDetails }) {
   const { brand, category, provider, quantityAvailable, quantityTotal } = gear;
 

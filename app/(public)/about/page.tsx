@@ -80,7 +80,6 @@ const promises = [
   },
 ];
 
-/** The icons floating on the edges of the photo. */
 const floatingIcons = [
   { icon: Tent, className: "-top-5 left-8 bg-tint-sage" },
   { icon: Waves, className: "top-1/3 -right-4 bg-tint-sky [--bob-delay:-2s]" },

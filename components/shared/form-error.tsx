@@ -1,6 +1,5 @@
 import { CircleAlert } from "lucide-react";
 
-/** A problem with the whole form, such as a wrong password. */
 export function FormError({ message }: { message?: string }) {
   if (!message) return null;
 

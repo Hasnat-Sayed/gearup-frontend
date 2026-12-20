@@ -5,7 +5,6 @@ import { Slider as SliderPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
 
-/** A slider with two handles, for picking a range. */
 function RangeSlider({
   className,
   thumbLabels,
@@ -30,7 +29,6 @@ function RangeSlider({
           key={label}
           aria-label={label}
           className={cn(
-            // The ::after makes the handle easier to grab with a finger.
             "relative block size-5 cursor-grab rounded-full border-2 bg-card transition-[scale] duration-200 ease-out after:absolute after:-inset-2.5 hover:scale-115 active:scale-115 active:cursor-grabbing motion-reduce:transition-none",
             index === 0 ? "border-primary" : "border-brand",
           )}

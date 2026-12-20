@@ -27,7 +27,6 @@ export type OrderWithItems = Order & { items: OrderItem[] };
 
 export type CustomerOrder = OrderWithItems & { payment: Payment | null };
 
-// Used for a provider's orders and for a single order.
 export type OrderDetails = CustomerOrder & {
   customer: { id: string; name: string; phone: string | null };
 };
@@ -48,7 +47,6 @@ export type OrderInput = {
   items: { gearItemId: string; quantity: number }[];
 };
 
-// Providers can only set these. PAID comes from Stripe.
 export type NextOrderStatus = Extract<
   OrderStatus,
   "CONFIRMED" | "PICKED_UP" | "RETURNED"

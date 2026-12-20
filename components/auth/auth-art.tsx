@@ -1,9 +1,7 @@
 import { Logo } from "@/components/shared/logo";
 
-/** The green panel beside the auth forms. Hidden on phones and tablets. */
 export function AuthArt() {
   return (
-    // `dark` keeps the light text and mint logo in both themes.
     <aside className="dark relative isolate hidden flex-col justify-between overflow-hidden bg-[#14342b] px-12 py-10 text-foreground lg:flex">
       <div
         aria-hidden="true"

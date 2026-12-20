@@ -26,7 +26,6 @@ export async function confirmPayment(sessionId: string) {
   return data;
 }
 
-// The backend returns only the payments the logged-in user may see.
 export async function getPayments(query: PaymentQuery = {}) {
   const result = await serverFetch<PaymentListItem[]>("/payments", {
     query,

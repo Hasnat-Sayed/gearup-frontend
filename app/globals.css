@@ -3,7 +3,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ---------- Light theme ---------- */
 :root {
   color-scheme: light;
 
@@ -14,10 +13,8 @@
   --popover: #ffffff;
   --popover-foreground: #14342b;
 
-  /* Pine green: main buttons, active states */
   --primary: #1a4a3b;
   --primary-foreground: #ffffff;
-  /* Blaze orange: renting, paying and price tags only */
   --brand: #f26b32;
   --brand-foreground: #1b0b03;
 
@@ -34,20 +31,17 @@
   --input: #d0dcd6;
   --ring: #f26b32;
 
-  /* Soft tints for chips, stat icons and notes */
   --tint-sage: #dcebe3;
   --tint-sky: #dce8f5;
   --tint-sand: #f3e7d3;
   --tint-lilac: #e7e1f5;
   --tint-blush: #f6deda;
 
-  /* Map contour lines and glows behind every page */
   --contour: #cbd8d1;
   --contour-strong: #b4c6bd;
   --glow-sky: #d2e3f2;
   --glow-sand: #f5e3cb;
 
-  /* Hills in the home page trail, from far to near */
   --trail-sky-from: #dce9f6;
   --trail-sky-to: #fbe8cf;
   --trail-1: #c9dfdc;
@@ -62,7 +56,6 @@
   --radius: 0.625rem;
 }
 
-/* ---------- Dark theme ---------- */
 .dark {
   color-scheme: dark;
 
@@ -113,7 +106,6 @@
   --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 36px -18px rgb(0 0 0 / 0.8);
 }
 
-/* ---------- Tailwind utilities made from the tokens ---------- */
 @theme inline {
   --font-sans: var(--font-geist);
   --font-display: var(--font-bricolage);
@@ -166,7 +158,6 @@
   --radius-2xl: calc(var(--radius) + 6px);
 }
 
-/* Availability dots and order status colors: the same in both themes. */
 @theme {
   --color-available: #2f9466;
   --color-unavailable: #8a948f;
@@ -185,7 +176,6 @@
   --color-status-cancelled-foreground: #9a2e22;
 }
 
-/* Headline style: <h1 className="heading text-5xl"> */
 @utility heading {
   font-family: var(--font-bricolage);
   font-weight: 800;
@@ -194,7 +184,6 @@
   text-wrap: balance;
 }
 
-/* Draws an SVG from public/topo in the theme's line color. */
 @utility topo-lines {
   background-color: var(--contour-strong);
   mask: var(--topo) center / cover no-repeat;
@@ -205,10 +194,6 @@
   }
 }
 
-/*
- * A gray line under a link, with an orange one that draws over it on hover.
- * Both are backgrounds, so the line keeps the same thickness as it moves.
- */
 @utility animated-underline {
   padding-bottom: 3px;
   background-image:
@@ -235,8 +220,6 @@
   }
 }
 
-/* Moves up into place on page load. Delay it with [--rise-delay:80ms], and
-   change its length with [--rise-time:450ms]. */
 @utility rise {
   animation: rise var(--rise-time, 700ms) cubic-bezier(0.2, 0.7, 0.2, 1)
     var(--rise-delay, 0ms) both;
@@ -253,10 +236,6 @@
   }
 }
 
-/*
- * The bar for slow pages. It runs fast at first and then slower and slower,
- * so it never looks finished before the page is.
- */
 @utility page-progress {
   animation: page-progress 12s cubic-bezier(0.05, 0.75, 0.2, 1) both;
 
@@ -274,7 +253,6 @@
   }
 }
 
-/* A compass needle that looks around before it settles on north. */
 @utility compass-needle {
   animation: compass-needle 2.6s ease-in-out 250ms both;
 
@@ -305,11 +283,6 @@
 }
 
 /*
- * The home page trail. When half of the picture is on screen, --trail-seen
- * flips from 0 to 1, and the line and its stops play their transitions. It is
- * CSS only, so it never waits for JavaScript. Browsers without scroll
- * timelines just show the finished trail.
- *
  * The times are multiplied by --trail-seen, so hiding the trail is instant.
  * Without that, a fast scroll after a reload would catch it half hidden.
  */
@@ -331,7 +304,6 @@
   }
 }
 
-/* --stop-at is how far along the trail the stop is, from 0 to 1. */
 @utility trail-stop {
   opacity: var(--trail-seen);
 
@@ -350,10 +322,6 @@
   }
 }
 
-/*
- * Items that come in one after another when their group scrolls into view.
- * Put trail-scene on the group and [--stop-at:0.2] on each item.
- */
 @utility scroll-rise {
   opacity: var(--trail-seen);
   translate: 0 calc((1 - var(--trail-seen)) * 1.25rem);
@@ -366,7 +334,16 @@
   }
 }
 
-/* A soft ring that spreads out of a status dot, in the dot's color. */
+@utility grow-bar {
+  transform-origin: left;
+  scale: var(--trail-seen) 1;
+
+  @variant motion-safe {
+    transition: scale calc(var(--trail-seen) * 900ms) ease-in-out
+      calc(var(--trail-seen) * var(--stop-at, 0) * 1s);
+  }
+}
+
 @utility pulse-ring {
   position: relative;
 
@@ -396,7 +373,6 @@
   }
 }
 
-/* Floats gently up and down. Offset it with [--bob-delay:-2s]. */
 @utility bob {
   @variant motion-safe {
     animation: bob 5s ease-in-out var(--bob-delay, 0s) infinite alternate;
@@ -412,7 +388,6 @@
   }
 }
 
-/* Page width and side spacing, shared by every page and the navbar. */
 @utility container-page {
   width: 100%;
   max-width: 75rem;

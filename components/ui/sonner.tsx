@@ -17,7 +17,6 @@ export function Toaster(props: ToasterProps) {
     <Sonner
       theme={resolvedTheme === "dark" ? "dark" : "light"}
       position="top-right"
-      // Sits below the navbar.
       offset={{ top: 84, right: 24 }}
       mobileOffset={{ top: 76 }}
       closeButton

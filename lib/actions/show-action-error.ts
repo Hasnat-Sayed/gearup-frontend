@@ -27,11 +27,9 @@ function getFriendlyMessage({
     return { title: "Check your details", description: firstFieldError };
   }
 
-  // The backend's own messages are already clear, e.g. "Order already paid."
   return { title: message };
 }
 
-/** Shows a failed action as a toast, in words a visitor understands. */
 export function showActionError(failure: ActionFailure) {
   const { title, description } = getFriendlyMessage(failure);
   toast.error(title, { description });

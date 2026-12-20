@@ -15,14 +15,11 @@ type ServerFetchOptions = {
   body?: unknown;
   query?: Record<string, QueryValue>;
   headers?: HeadersInit;
-  /** Sends the logged-in user's token. These responses are never cached. */
   auth?: boolean;
-  /** Caches a public response for this many seconds. */
   revalidate?: number;
   tags?: string[];
 };
 
-/** Calls the GearUp backend from the server. Throws an ApiError on failure. */
 export async function serverFetch<T>(
   path: string,
   options: ServerFetchOptions = {},

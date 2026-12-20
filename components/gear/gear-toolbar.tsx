@@ -10,7 +10,6 @@ import { SORT_OPTIONS, type SortOption } from "@/lib/gear-filters";
 
 const TYPING_PAUSE = 400;
 
-/** Search and sort, with room for the phone's filter button. */
 export function GearToolbar({ children }: { children: React.ReactNode }) {
   const { filters, isLoading, updateFilters } = useGearFilters();
 

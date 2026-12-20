@@ -16,7 +16,6 @@ export type ApiSuccess<T> = {
 export type ApiFailure = {
   success: false;
   message: string;
-  // A list for invalid form fields, plain text for everything else.
   errorDetails?: { path: string; message: string }[] | string;
 };
 

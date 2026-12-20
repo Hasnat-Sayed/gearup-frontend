@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { getCategories } from "@/services/categories";
 
-/** Opens the browse page with the search in the URL. */
 export function HeroSearch() {
   return (
     <Form

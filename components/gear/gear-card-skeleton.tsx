@@ -1,6 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-/** Holds the place of a GearCard while the gear loads. */
 export function GearCardSkeleton() {
   return (
     <div>

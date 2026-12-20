@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 
-/** Loads the page's data again without reloading the whole page. */
 export function RetryButton() {
   const router = useRouter();
   const [isLoading, startLoading] = useTransition();

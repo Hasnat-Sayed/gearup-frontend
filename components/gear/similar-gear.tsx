@@ -11,10 +11,8 @@ import type { GearDetails, GearListItem } from "@/types/gear";
 
 const MAX_ITEMS = 3;
 
-// The last cell is the "See all gear" tile, so the row is always full.
 const COLUMNS = ["", "sm:grid-cols-2", "lg:grid-cols-3", "lg:grid-cols-4"];
 
-/** Other gear to look at. Shows nothing if there is none, or it can't load. */
 export async function SimilarGear({ gear }: { gear: GearDetails }) {
   const activity = gear.category.name;
   const [sameActivity, newest] = await Promise.all([
@@ -22,7 +20,6 @@ export async function SimilarGear({ gear }: { gear: GearDetails }) {
     getOtherGear(gear.id),
   ]);
 
-  // With too little in this activity, the newest gear fills the row.
   const hasEnough = sameActivity.length >= MAX_ITEMS;
   const items = [
     ...sameActivity,
@@ -98,7 +95,6 @@ async function getOtherGear(
   category?: string,
 ): Promise<GearListItem[]> {
   try {
-    // One extra, because the item on this page can be in the list.
     const { items } = await getGearItems({ category, limit: MAX_ITEMS + 1 });
     return items.filter((item) => item.id !== id);
   } catch {

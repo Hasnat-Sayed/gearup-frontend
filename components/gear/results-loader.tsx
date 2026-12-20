@@ -2,7 +2,6 @@
 
 import { useGearFilters } from "@/components/gear/gear-filters-provider";
 
-/** Swaps the old gear for the skeleton as soon as a filter changes. */
 export function ResultsLoader({
   skeleton,
   children,

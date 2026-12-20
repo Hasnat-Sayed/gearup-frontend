@@ -3,7 +3,6 @@ import { ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/** A real <select>, so phones open their own picker. */
 function NativeSelect({
   className,
   wrapperClassName,

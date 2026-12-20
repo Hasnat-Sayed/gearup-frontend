@@ -16,7 +16,6 @@ function getSecret(name: "JWT_ACCESS_SECRET" | "JWT_REFRESH_SECRET") {
   return secret;
 }
 
-/** Returns the user inside the token, or null if it's fake or expired. */
 function verifyToken(token: string | undefined, secret: string) {
   if (!token) return null;
 

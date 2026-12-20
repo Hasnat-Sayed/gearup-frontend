@@ -1,7 +1,6 @@
 import { EmptyState } from "@/components/shared/empty-state";
 import { RetryButton } from "@/components/shared/retry-button";
 
-/** Shown when the backend doesn't answer. */
 export function SignalLost() {
   return (
     <EmptyState

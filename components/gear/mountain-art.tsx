@@ -1,6 +1,5 @@
 import { useId } from "react";
 
-/** Stands in for a missing gear photo. */
 export function MountainArt({ className }: { className?: string }) {
   const skyId = useId();
 

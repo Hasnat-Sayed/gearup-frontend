@@ -20,7 +20,6 @@ export function ThemeToggle() {
       return;
     }
 
-    // Cross-fades the whole page instead of switching colors abruptly.
     document.startViewTransition(() => {
       flushSync(() => setTheme(nextTheme));
     });

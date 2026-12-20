@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
-/** An input with its label and error message, linked for screen readers. */
 export function TextField({
   label,
   error,
@@ -15,7 +14,6 @@ export function TextField({
 }: React.ComponentProps<typeof Input> & {
   label: string;
   error?: string;
-  /** Shown inside the right edge of the input, e.g. a button. */
   children?: React.ReactNode;
 }) {
   const generatedId = React.useId();

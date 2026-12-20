@@ -8,7 +8,6 @@ import {
 } from "@/lib/gear-filters";
 import { cn } from "@/lib/utils";
 
-/** One chip per filter in use. Clicking a chip removes that filter. */
 export function ActiveFilters({ filters }: { filters: GearFilters }) {
   const priceLabel = getPriceLabel(filters);
   const chips = [

@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import type { SessionUser } from "@/utils/jwt";
 
 export function Navbar({ user }: { user: SessionUser | null }) {
-  // Only renters use the bag, and visitors may still become one.
   const showBag = !user || user.role === "CUSTOMER";
 
   return (

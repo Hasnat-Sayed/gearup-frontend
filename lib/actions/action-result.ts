@@ -7,5 +7,4 @@ export type ActionFailure = {
   fieldErrors: FieldErrors;
 };
 
-// What every server action returns. Forms check `ok` to know what to show.
 export type ActionResult<T = void> = { ok: true; data: T } | ActionFailure;

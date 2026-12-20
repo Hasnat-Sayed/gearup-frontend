@@ -14,7 +14,6 @@ export function NavLinks() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [clicked, setClicked] = useState<string | null>(null);
 
-  // The new page is open, so the click is done.
   const [shownPath, setShownPath] = useState(pathname);
   if (pathname !== shownPath) {
     setShownPath(pathname);
@@ -22,12 +21,9 @@ export function NavLinks() {
   }
 
   const active = MAIN_LINKS.find(({ href }) =>
-    // Every address starts with "/", so Home needs an exact match.
     href === "/" ? pathname === "/" : pathname.startsWith(href),
   );
-  // A clicked link counts as current right away, even if its page is slow.
   const current = clicked ?? active?.href;
-  // The highlight follows the mouse, but a click holds it until the page opens.
   const highlighted = clicked ?? hovered ?? current;
 
   return (

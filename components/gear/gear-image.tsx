@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 // Keep this the same as remotePatterns in next.config.ts.
 const IMAGE_HOSTS = ["images.unsplash.com", "i.ibb.co"];
 
-/** A gear photo that fills its parent, or mountain art if there is none. */
 export function GearImage({
   src,
   alt,
@@ -20,7 +19,6 @@ export function GearImage({
   src: string | undefined;
   alt: string;
   sizes: string;
-  /** For the main photo of a page, so it loads first. */
   preload?: boolean;
   className?: string;
 }) {
@@ -37,7 +35,6 @@ export function GearImage({
       fill
       sizes={sizes}
       preload={preload}
-      // Providers can paste any link. Unknown hosts load without resizing.
       unoptimized={!canResize(src)}
       onError={() => setFailedSrc(src)}
       className={cn("object-cover", className)}

@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 
 type TopoPattern = "hero" | "ridge" | "valley" | "basin" | "summit";
 
-// Where the two soft glows sit, so pages don't all look the same.
 const glowPositions: Record<TopoPattern, { sky: string; sand: string }> = {
   hero: { sky: "top-[-15rem] right-[-9rem]", sand: "bottom-0 left-1/3" },
   ridge: { sky: "top-[5%] right-[-10rem]", sand: "bottom-0 left-[20%]" },
@@ -14,10 +13,6 @@ const glowPositions: Record<TopoPattern, { sky: string; sand: string }> = {
   },
 };
 
-/**
- * Map contour lines and two soft glows behind a page or section.
- * The parent needs `relative isolate`.
- */
 export function TopoBackground({
   pattern,
   className,

@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-/** A link inside a sentence. An orange line draws under it on hover. */
 export function TextLink({
   className,
   ...props

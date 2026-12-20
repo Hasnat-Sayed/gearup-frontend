@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-/** Page links for any list. Shows nothing if there is only one page. */
 export function Pagination({
   page,
   totalPages,
@@ -36,7 +35,6 @@ export function Pagination({
           </StepLink>
         </li>
         {getPageNumbers(page, totalPages).map((number, index) => (
-          // Phones only get Previous and Next.
           <li key={index} className="hidden sm:block">
             {number === null ? (
               <span className="px-1.5 text-muted-foreground">…</span>
@@ -88,7 +86,6 @@ function StepLink({
   );
 }
 
-/** Page 5 of 10 becomes 1 … 4 5 6 … 10. A null is a gap. */
 function getPageNumbers(page: number, totalPages: number) {
   const numbers: (number | null)[] = [];
 

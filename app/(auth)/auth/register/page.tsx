@@ -27,7 +27,6 @@ export default async function RegisterPage({
         </TextLink>
       </p>
       <RegisterForm
-        // Starts fresh when the link changes the suggested role.
         key={String(params.role)}
         defaultRole={params.role === "provider" ? "PROVIDER" : "CUSTOMER"}
         redirectTo={redirectTo}

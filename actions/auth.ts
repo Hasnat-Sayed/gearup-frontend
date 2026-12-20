@@ -15,7 +15,6 @@ import {
 import { login, logout } from "@/services/auth";
 import { registerUser } from "@/services/users";
 
-/** Logs in and returns the page to open next. */
 export async function loginAction(values: LoginValues, redirectTo?: string) {
   return runAction(async () => {
     const session = await login(parseInput(loginSchema, values));
@@ -27,7 +26,6 @@ export async function loginAction(values: LoginValues, redirectTo?: string) {
   });
 }
 
-/** Creates the account, then logs the new user in straight away. */
 export async function registerAction(
   values: RegisterValues,
   redirectTo?: string,

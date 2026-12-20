@@ -13,7 +13,6 @@ import { type GearFilters, getGearHref } from "@/lib/gear-filters";
 
 type GearFiltersContextValue = {
   filters: GearFilters;
-  /** True until the gear for the newest filters is on the page. */
   isLoading: boolean;
   updateFilters: (
     changes: Partial<GearFilters>,
@@ -23,10 +22,6 @@ type GearFiltersContextValue = {
 
 const GearFiltersContext = createContext<GearFiltersContextValue | null>(null);
 
-/**
- * The search, sort and filter controls all change the filters through here.
- * The controls show a change at once, while the URL and the gear catch up.
- */
 export function GearFiltersProvider({
   filters: urlFilters,
   children,

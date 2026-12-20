@@ -84,7 +84,6 @@ export default async function ContactPage() {
         </ul>
       </div>
 
-      {/* As tall as the left column. The message box takes the extra space. */}
       <div className="rise flex flex-col rounded-2xl border bg-card p-5 shadow-card [--rise-delay:160ms] sm:p-8">
         <h2 className="text-lg font-semibold">Send a message</h2>
         <p className="mt-1 mb-6 text-sm text-muted-foreground">

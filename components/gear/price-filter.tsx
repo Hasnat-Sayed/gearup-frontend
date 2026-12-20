@@ -7,11 +7,9 @@ import { Input } from "@/components/ui/input";
 import { RangeSlider } from "@/components/ui/slider";
 import { orderPrices, parsePrice } from "@/lib/gear-filters";
 
-/** A slider, plus two boxes for typing an exact price. */
 export function PriceFilter({ highestPrice }: { highestPrice: number }) {
   const { filters, updateFilters } = useGearFilters();
   const { minPrice, maxPrice } = filters;
-  // Only set while a handle is moving. The gear reloads on release.
   const [dragged, setDragged] = useState<number[] | null>(null);
 
   const [low, high] = dragged ?? [
@@ -35,7 +33,6 @@ export function PriceFilter({ highestPrice }: { highestPrice: number }) {
           onValueChange={setDragged}
           onValueCommit={([min, max]) => {
             setDragged(null);
-            // A handle at the end of the slider means no limit.
             setPrices(min || undefined, max < highestPrice ? max : undefined);
           }}
           className="mb-3"
@@ -70,7 +67,6 @@ function PriceInput({
   placeholder: string;
   onChange: (price: number | undefined) => void;
 }) {
-  // Only set while typing. Enter or leaving the box applies it.
   const [typed, setTyped] = useState<string | null>(null);
 
   function applyTyped() {

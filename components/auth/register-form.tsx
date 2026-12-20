@@ -50,7 +50,6 @@ export function RegisterForm({
 
     if (applyFieldErrors(form, result.fieldErrors)) return;
 
-    // For example "A user with this email already exists."
     if (result.status === 400) {
       form.setError("root", { message: result.message });
     } else {

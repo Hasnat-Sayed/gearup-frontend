@@ -34,7 +34,6 @@ export default async function GearPage({ searchParams }: PageProps<"/gear">) {
 
   const options = getGearFilterOptions();
 
-  // With a new key, React shows the loading state again for every new search.
   const resultsKey = getGearHref(filters);
 
   return (

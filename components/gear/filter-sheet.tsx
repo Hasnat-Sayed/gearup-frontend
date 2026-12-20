@@ -21,13 +21,11 @@ import {
 import { countFilters, NO_FILTERS } from "@/lib/gear-filters";
 import type { GearFilterOptions } from "@/types/gear";
 
-/** The filters on phones and tablets, in a panel from the bottom. */
 export function FilterSheet({
   options,
   showLabel,
 }: {
   options: Promise<GearFilterOptions>;
-  /** The closing button's text, for example "Show 12 items". */
   showLabel: React.ReactNode;
 }) {
   const { filters, isLoading, updateFilters } = useGearFilters();

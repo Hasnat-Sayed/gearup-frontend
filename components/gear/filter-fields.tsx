@@ -9,7 +9,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import type { GearFilterOptions } from "@/types/gear";
 
-/** The filters themselves, for both the side card and the phone panel. */
 export function FilterFields({
   options,
 }: {
@@ -22,7 +21,6 @@ export function FilterFields({
   const { filters, updateFilters } = useGearFilters();
   const id = useId();
 
-  // The backend ignores capitals, so a hand-typed URL may differ in those.
   const category = findOption(categories, filters.category);
   const brand = findOption(brands, filters.brand);
 

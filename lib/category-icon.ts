@@ -18,7 +18,6 @@ const ICONS: Record<string, LucideIcon> = {
   tech: Camera,
 };
 
-/** Admins can add any category, so unknown names get the mountain icon. */
 export function getCategoryIcon(name: string) {
   return ICONS[name.trim().toLowerCase()] ?? Mountain;
 }

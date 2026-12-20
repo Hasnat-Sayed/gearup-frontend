@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getSession } from "@/lib/auth/get-session";
 
-// Everyone sees the banner, with a next step that fits them.
 const banners = {
   VISITOR: {
     title: "Your spare gear is someone's next adventure.",

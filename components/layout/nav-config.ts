@@ -2,7 +2,6 @@ import type { Role } from "@/types/user";
 
 type NavLink = { href: string; label: string };
 
-/** The links in the navbar, the same for everyone. */
 export const MAIN_LINKS: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/gear", label: "Browse gear" },
@@ -10,7 +9,6 @@ export const MAIN_LINKS: NavLink[] = [
   { href: "/contact", label: "Contact" },
 ];
 
-/** The links in the user menu. */
 export const USER_LINKS: Record<Role, NavLink[]> = {
   CUSTOMER: [
     { href: "/dashboard/customer", label: "Dashboard" },

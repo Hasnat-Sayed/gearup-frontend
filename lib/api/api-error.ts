@@ -2,7 +2,6 @@ import type { ApiFailure } from "@/lib/api/types";
 
 export type FieldErrors = Record<string, string>;
 
-// Status 0 means the backend never answered.
 const NETWORK_ERROR = 0;
 
 export class ApiError extends Error {
@@ -32,7 +31,6 @@ export class ApiError extends Error {
   }
 }
 
-// Turns [{ path: "body.email", message }] into { email: message }.
 function getFieldErrors({ errorDetails }: ApiFailure): FieldErrors {
   if (!Array.isArray(errorDetails)) return {};
 

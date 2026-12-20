@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-// The same rules as the backend, so most mistakes are caught before sending.
 export const loginSchema = z.object({
   email: z.email("Enter a valid email address."),
   password: z.string().min(1, "Enter your password."),

@@ -12,14 +12,12 @@ import type { SessionUser } from "@/utils/jwt";
 
 const AUTH_PAGES = ["/auth/login", "/auth/register"];
 
-// Pages under these addresses belong to one role only.
 const ROLE_AREAS: Record<string, Role> = {
   "/dashboard/customer": "CUSTOMER",
   "/dashboard/provider": "PROVIDER",
   "/dashboard/admin": "ADMIN",
 };
 
-/** Runs before every page: renews the login and guards the dashboards. */
 export async function proxy(request: NextRequest) {
   const { user, newAccessToken, isStale } = await resolveSession(request);
 
@@ -32,7 +30,6 @@ export async function proxy(request: NextRequest) {
     ? NextResponse.redirect(new URL(redirectPath, request.url))
     : NextResponse.next({ request: { headers: new Headers(request.headers) } });
 
-  // And the browser needs them for its next visit.
   if (newAccessToken) {
     response.cookies.set(ACCESS_TOKEN, newAccessToken, accessTokenOptions);
   }
@@ -44,7 +41,6 @@ export async function proxy(request: NextRequest) {
 }
 
 function getRedirectPath(request: NextRequest, user: SessionUser | null) {
-  // Form submissions are checked by the backend instead.
   if (request.method !== "GET") return null;
 
   const { pathname, search, searchParams } = request.nextUrl;
@@ -76,7 +72,6 @@ function isWithin(pathname: string, parent: string) {
 
 export const config = {
   matcher: [
-    // Every page, but not API routes, Next.js files or files like images.
     "/((?!api/|_next/|.*\\..*).*)",
     // Dashboards are always checked, even if the address contains a dot.
     "/dashboard/:path*",

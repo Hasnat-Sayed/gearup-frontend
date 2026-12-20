@@ -49,7 +49,6 @@ export function TopicPicker({
                 {...registration}
               />
               {value === topic && (
-                // The highlight slides from one topic to the other.
                 <motion.span
                   layoutId="selected-topic"
                   className="absolute -inset-px -z-10 rounded-xl border-2 border-primary bg-accent"

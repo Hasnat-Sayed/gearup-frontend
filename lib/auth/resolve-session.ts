@@ -9,13 +9,10 @@ import { jwtUtils, type SessionUser } from "@/utils/jwt";
 
 type ResolvedSession = {
   user: SessionUser | null;
-  /** Set when the old access token had expired and was replaced. */
   newAccessToken?: string;
-  /** True when the cookies are no good any more and should be removed. */
   isStale?: boolean;
 };
 
-/** Works out who is visiting, renewing an expired login if possible. */
 export async function resolveSession(
   request: NextRequest,
 ): Promise<ResolvedSession> {
