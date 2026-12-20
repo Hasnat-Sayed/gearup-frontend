@@ -366,6 +366,36 @@
   }
 }
 
+/* A soft ring that spreads out of a status dot, in the dot's color. */
+@utility pulse-ring {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    opacity: 0;
+
+    @variant motion-safe {
+      animation: pulse-ring 2.4s ease-out infinite;
+    }
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  70%,
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
 /* Floats gently up and down. Offset it with [--bob-delay:-2s]. */
 @utility bob {
   @variant motion-safe {

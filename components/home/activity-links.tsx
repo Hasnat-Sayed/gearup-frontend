@@ -1,27 +1,8 @@
-import {
-  Bike,
-  Camera,
-  Dumbbell,
-  type LucideIcon,
-  Mountain,
-  Tent,
-  Volleyball,
-  Waves,
-} from "lucide-react";
 import Link from "next/link";
 
+import { getCategoryIcon } from "@/lib/category-icon";
 import { cn } from "@/lib/utils";
 import { getCategories } from "@/services/categories";
-
-// Admins can add any category, so unknown names get the mountain icon.
-const ICONS: Record<string, LucideIcon> = {
-  "water sports": Waves,
-  camping: Tent,
-  cycling: Bike,
-  gym: Dumbbell,
-  sports: Volleyball,
-  tech: Camera,
-};
 
 const TINTS = [
   "bg-tint-sky",
@@ -42,7 +23,7 @@ export async function ActivityLinks() {
       {/* Phones scroll this row sideways. Wider screens wrap it. */}
       <ul className="-mx-5 mt-3 flex [scrollbar-width:none] gap-2.5 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {categories.map(({ id, name }, index) => {
-          const Icon = ICONS[name.trim().toLowerCase()] ?? Mountain;
+          const Icon = getCategoryIcon(name);
 
           return (
             <li key={id}>

@@ -14,11 +14,14 @@ export function GearImage({
   src,
   alt,
   sizes,
+  preload,
   className,
 }: {
   src: string | undefined;
   alt: string;
   sizes: string;
+  /** For the main photo of a page, so it loads first. */
+  preload?: boolean;
   className?: string;
 }) {
   const [failedSrc, setFailedSrc] = useState<string>();
@@ -33,6 +36,7 @@ export function GearImage({
       alt={alt}
       fill
       sizes={sizes}
+      preload={preload}
       // Providers can paste any link. Unknown hosts load without resizing.
       unoptimized={!canResize(src)}
       onError={() => setFailedSrc(src)}

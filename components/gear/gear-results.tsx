@@ -5,7 +5,7 @@ import { GearCard } from "@/components/gear/gear-card";
 import { GearCardSkeleton } from "@/components/gear/gear-card-skeleton";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Pagination } from "@/components/shared/pagination";
-import { RetryButton } from "@/components/shared/retry-button";
+import { SignalLost } from "@/components/shared/signal-lost";
 import { Button } from "@/components/ui/button";
 import type { Paginated } from "@/lib/api/types";
 import {
@@ -29,16 +29,7 @@ type GearResultsProps = {
 export async function GearResults({ filters, gear }: GearResultsProps) {
   const result = await gear;
 
-  if (!result) {
-    return (
-      <EmptyState
-        title="We lost the signal"
-        text="GearUp isn't answering right now. It may just be waking up, so give it a few seconds."
-      >
-        <RetryButton />
-      </EmptyState>
-    );
-  }
+  if (!result) return <SignalLost />;
 
   // An old link can point past the last page, so go to the last one instead.
   const lastPage = result.meta.totalPages;
